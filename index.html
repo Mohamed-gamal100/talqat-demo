@@ -1,0 +1,2107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0D0C">
+<title>طلقات · Talqat — demo</title>
+<meta name="description" content="طلقات — ديمو تطبيق توصيل: عميل، متجر، مندوب، إدارة، وقسم إنستوك للبقالة بمخزون مباشر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Talqat demo — design system ===== */
+:root{
+  --ink:#0B0D0C; --ink2:#1B211D; --brand:#0E5B41; --brand-d:#0A4231; --brand-l:#E9F2EC;
+  --shot:#C7F53F; --shot-d:#B4E22A; --shot-l:#F3FBDD;
+  --amber:#F0A93C; --amber-l:#FCF0DA; --coral:#E4572E; --coral-l:#FBE9E3;
+  --bg:#F8F6EF; --card:#FFFFFF; --line:#E7E2D5; --muted:#6B756E; --muted2:#98A19A;
+  --ok:#1F9D6B; --danger:#D5453C; --warn:#B8860B; --info:#2F6FED;
+  --r-lg:24px; --r-md:18px; --r-sm:12px;
+  --sh-1:0 1px 2px rgba(11,31,25,.05), 0 8px 24px rgba(11,31,25,.06);
+  --sh-2:0 10px 30px rgba(11,31,25,.10);
+  --max:560px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{overflow-x:hidden}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  font-size:15px; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block}
+svg{display:inline-block;vertical-align:middle;flex:none}
+.hide{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em}
+.num{direction:ltr;unicode-bidi:isolate}
+
+/* ===== demo role bar ===== */
+.demo-bar{
+  position:sticky;top:0;z-index:60;background:#0B1F19;color:#EAF3EE;
+  display:flex;align-items:center;gap:6px;padding:7px 10px;overflow-x:auto;scrollbar-width:none;
+}
+.demo-bar::-webkit-scrollbar{display:none}
+.demo-bar .tag{font-size:11px;font-weight:700;color:#8FB8A8;white-space:nowrap;margin-inline-end:4px;letter-spacing:.04em}
+.demo-bar a{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;color:#CFE3DA;white-space:nowrap;transition:.18s}
+.demo-bar a:hover{background:#ffffff14;color:#fff}
+.demo-bar a.on{background:var(--shot);color:#0B0D0C}
+.demo-bar .spacer{flex:1}
+
+/* ===== shell ===== */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+.wrap.wide{max-width:1080px}
+.page{padding-bottom:104px}
+.topbar{
+  position:sticky;top:39px;z-index:40;background:rgba(250,246,239,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:.2s;
+}
+.topbar.stuck{border-bottom-color:var(--line)}
+.topbar-in{max-width:var(--max);margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+.brand .mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,#1D2A23,#0B0D0C);display:grid;place-items:center;box-shadow:0 6px 16px rgba(11,13,12,.22)}
+.brand .mark svg{width:20px;height:20px}
+.brand b{font-weight:800}
+.loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-weight:600;margin-top:-1px;white-space:nowrap;max-width:168px;overflow:hidden;text-overflow:ellipsis}
+.loc svg{width:12px;height:12px}
+.brand>div{min-width:0}
+.icon-btn{width:40px;height:40px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;position:relative;transition:.15s;flex:none}
+.icon-btn:hover{background:#fff;box-shadow:var(--sh-1)}
+.icon-btn svg{width:19px;height:19px;stroke:var(--ink2)}
+.badge{position:absolute;top:-5px;inset-inline-start:-5px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
+
+/* ===== typography helpers ===== */
+.sec{margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font-size:19px}
+.sec a{font-size:12.5px;color:var(--brand);font-weight:700}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.center{text-align:center}
+
+/* ===== hero ===== */
+.hero{
+  margin-top:12px;border-radius:26px;padding:20px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(118deg,#15261E 0%,#0B0D0C 58%,#0A2A1E 100%);
+  box-shadow:0 18px 38px rgba(11,13,12,.30);
+}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.22}
+.hero:before{width:210px;height:210px;background:radial-gradient(circle,#C7F53F,transparent 70%);top:-80px;inset-inline-end:-50px;opacity:.30}
+.hero:after{width:150px;height:150px;background:radial-gradient(circle,#12A176,transparent 70%);bottom:-70px;inset-inline-start:-30px;opacity:.35}
+.hero h2{font-size:24px;position:relative;z-index:1;letter-spacing:-.4px;max-width:80%}
+.hero p{font-size:12.5px;color:#C9D6CE;margin-top:5px;position:relative;z-index:1;max-width:68%;line-height:1.5}
+.hero .code{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#C7F53F1f;border:1px dashed #C7F53F88;color:#E4FFA6;border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;position:relative;z-index:1}
+.hero .glyph svg{display:block}
+.hero .glyph{position:absolute;inset-inline-end:6px;bottom:2px;width:96px;height:96px;opacity:.75;z-index:0}
+
+/* ===== search ===== */
+.search{margin-top:14px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;height:50px;box-shadow:var(--sh-1);transition:.15s}
+.search:focus-within{border-color:#BFC9BC;box-shadow:0 0 0 4px rgba(199,245,63,.22)}
+.search svg{width:18px;height:18px;stroke:var(--muted);flex:none}
+.search input{flex:1;border:0;outline:none;background:none;height:100%;font-size:14.5px}
+.search input::placeholder{color:var(--muted2)}
+
+/* ===== chips ===== */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:7px;transition:.15s}
+.chip svg{width:16px;height:16px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover{box-shadow:var(--sh-1)}
+
+/* ===== mart promo strip ===== */
+.mart-strip{display:block;margin-top:6px;border-radius:22px;padding:16px;background:linear-gradient(120deg,#F1F8DC,#E4F3C4);border:1px solid #D6E9B0;position:relative;overflow:hidden}
+.mart-strip h3{font-size:17px;color:#20330A}
+.mart-strip p{font-size:12.5px;color:#4C5F2A;margin-top:3px}
+.mart-strip .mini{display:flex;gap:8px;margin-top:12px}
+.mart-strip .mini span{background:#ffffffcc;border-radius:12px;padding:6px 10px;font-size:11.5px;font-weight:700;color:#3E5220;display:flex;align-items:center;gap:5px}
+.mart-strip .glyph{position:absolute;inset-inline-end:-6px;bottom:-6px;width:92px;height:92px;opacity:.85}
+
+/* ===== store cards ===== */
+.cards{display:flex;flex-direction:column;gap:12px}
+.store{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--sh-1);transition:.18s;align-items:stretch}
+.store:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
+.store .art{width:92px;height:92px;border-radius:16px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(150deg,var(--a),var(--b))}
+.store .art svg{width:56px;height:56px;opacity:.95;display:block}
+.store .body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.store .name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15.5px}
+.store .meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.store .meta i{font-style:normal;display:flex;align-items:center;gap:3px}
+.store .meta svg{width:13px;height:13px}
+.stars{color:var(--amber);font-weight:800}
+.closed-tag{background:#F2EFE9;color:var(--muted);font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px}
+
+/* ===== grids ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+
+/* ===== mart categories & products ===== */
+.cat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:520px){.cat-tiles{grid-template-columns:repeat(4,1fr);gap:8px}}
+.cat-tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;transition:.15s}
+.cat-tile:hover{box-shadow:var(--sh-1);transform:translateY(-1px)}
+.cat-tile .ico{width:38px;height:38px;border-radius:12px;background:var(--brand-l);display:grid;place-items:center}
+.cat-tile .ico svg{width:21px;height:21px;display:block}
+.cat-tile span{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.25}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;transition:.15s}
+.prod:hover{box-shadow:var(--sh-1)}
+.prod.out{opacity:.62;background:#FBF9F4}
+.prod .thumb{height:74px;border-radius:12px;background:linear-gradient(150deg,#F3FAF6,#E3F1EA);display:grid;place-items:center;position:relative;overflow:hidden}
+.prod .thumb svg{width:44px;height:44px;opacity:.9;display:block}
+.prod h4{font-size:13.5px;line-height:1.35;min-height:36px}
+.prod .unit{font-size:11px;color:var(--muted)}
+.prod .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.prod .price{font-weight:800;font-size:14.5px}
+.stock{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;display:inline-flex;align-items:center;gap:4px}
+.stock.ok{background:var(--shot-l);color:#4E6B12}
+.stock.low{background:var(--amber-l);color:var(--warn)}
+.stock.no{background:#F4F1EC;color:#9A8F80}
+.add{width:32px;height:32px;border-radius:11px;background:var(--shot);color:var(--ink);display:grid;place-items:center;font-size:19px;font-weight:700;flex:none;transition:.15s}
+.add:hover{background:var(--shot-d)}
+.add:disabled{background:#E7E2D8;color:#B4AA9A;cursor:not-allowed}
+.stepper{display:flex;align-items:center;gap:6px;background:var(--shot-l);border-radius:11px;padding:2px}
+.stepper button{width:28px;height:28px;border-radius:9px;background:#fff;color:#3F5710;font-weight:800;font-size:16px;display:grid;place-items:center}
+.stepper span{min-width:16px;text-align:center;font-weight:800;font-size:13px;color:#3F5710}
+
+/* ===== menu list (store page) ===== */
+.menu-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;align-items:center}
+.menu-item .body{flex:1;min-width:0}
+.menu-item h4{font-size:14px}
+.menu-item p{font-size:11.5px;color:var(--muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.menu-item .price{font-weight:800;font-size:13.5px;margin-top:6px;display:block}
+.menu-item .thumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(150deg,#F3FAF6,#E3F1EA);display:grid;place-items:center;flex:none}
+.menu-item .thumb svg{width:36px;height:36px;opacity:.9;display:block}
+.sec-label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin:18px 0 8px}
+
+/* ===== store header ===== */
+.store-head{border-radius:24px;padding:18px;color:#fff;position:relative;overflow:hidden;margin-top:12px;background:linear-gradient(140deg,var(--a),var(--b))}
+.store-head .row{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.store-head .art{width:64px;height:64px;border-radius:18px;background:#ffffff2e;display:grid;place-items:center;flex:none}
+.store-head .art svg{width:40px;height:40px;display:block}
+.store-head h2{font-size:21px}
+.store-head .meta{font-size:12px;color:#ffffffd0;display:flex;gap:10px;flex-wrap:wrap;margin-top:3px}
+.store-head .stats{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.store-head .stats div{background:#ffffff26;border-radius:12px;padding:7px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.store-head .stats svg{width:14px;height:14px}
+.store-head:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff1a;inset-inline-end:-90px;top:-110px}
+
+/* ===== cart bar ===== */
+.cart-bar{position:fixed;bottom:76px;inset-inline:0;max-width:var(--max);margin:auto;padding:0 16px;z-index:35}
+.cart-bar .in{background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 28px rgba(11,31,25,.32)}
+.cart-bar .l{font-size:12px;color:#B9D3C7}
+.cart-bar .tot{font-weight:800;font-size:15px}
+.cart-bar button{background:var(--shot);color:var(--ink);border-radius:12px;padding:9px 16px;font-weight:800;font-size:13.5px}
+
+/* ===== bottom nav ===== */
+.nav{position:fixed;bottom:0;inset-inline:0;max-width:var(--max);margin:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:45}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted2);padding:4px 14px;border-radius:12px;position:relative}
+.nav a svg{width:22px;height:22px;stroke:var(--muted2)}
+.nav a.on{color:var(--ink)}
+.nav a.on svg{stroke:var(--ink)}
+.nav a.on:after{content:"";position:absolute;bottom:-4px;width:18px;height:3px;border-radius:3px;background:var(--shot)}
+.nav .badge{top:0;inset-inline-start:auto;inset-inline-end:6px}
+
+/* ===== cards / panels ===== */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh-1)}
+.card + .card{margin-top:12px}
+.card h3{font-size:15.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.panel-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-b{padding:14px 16px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row{display:flex;align-items:center;gap:10px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.mt{margin-top:12px}.mt2{margin-top:20px}
+
+/* ===== buttons ===== */
+.btn{background:var(--shot);color:var(--ink);border-radius:14px;padding:12px 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s;white-space:nowrap}
+.btn svg,.pill svg,.chip svg,.link svg,.qbtn svg{width:15px;height:15px}
+.btn:hover{background:var(--shot-d)}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:#FCFAF6}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.danger{background:var(--danger)}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:11px}
+.btn.xs{padding:5px 10px;font-size:11.5px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{color:var(--brand);font-weight:800;font-size:12.5px}
+
+/* ===== forms ===== */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:800;color:var(--ink2)}
+.input,select.input,textarea.input{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px;outline:none;width:100%;transition:.15s}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,91,65,.12)}
+textarea.input{resize:vertical;min-height:70px}
+.radio{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px 13px;cursor:pointer;background:#fff}
+.radio.on{border-color:var(--brand);background:#F1F7F2}
+.radio input{accent-color:var(--brand);width:16px;height:16px}
+.radio .t{font-weight:700;font-size:13.5px}
+.radio .s{font-size:11px;color:var(--muted)}
+
+/* ===== totals ===== */
+.totals{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.totals .r{display:flex;justify-content:space-between;color:var(--muted)}
+.totals .r.big{color:var(--ink);font-weight:800;font-size:16px;border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}
+
+/* ===== status ===== */
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill.pending{background:var(--amber-l);color:#9A6A12}
+.pill.accepted{background:#E8F0FE;color:#2A5BC7}
+.pill.ready{background:#EDE8FB;color:#5B3FC4}
+.pill.picked{background:#E4F5F0;color:#0B7A5B}
+.pill.delivered{background:#E6F6EC;color:#137A45}
+.pill.rejected,.pill.cancelled{background:#FBE9E7;color:#B3352C}
+.pill.live{background:#E9F7F0;color:#0B7A5B}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.pill.live .dot{animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ===== timeline ===== */
+.timeline{position:relative;padding-inline-start:26px}
+.timeline:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;padding-bottom:18px}
+.tl:last-child{padding-bottom:0}
+.tl .dot{position:absolute;inset-inline-start:-26px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--line)}
+.tl.done .dot{border-color:var(--brand);background:var(--brand)}
+.tl.now .dot{border-color:var(--brand);box-shadow:0 0 0 4px rgba(14,124,90,.16)}
+.tl .t{font-weight:800;font-size:13.5px}
+.tl .s{font-size:11.5px;color:var(--muted)}
+
+/* ===== dashboard ===== */
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 14px;flex-wrap:wrap}
+.dash-head h1{font-size:22px}
+.dash-head p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh-1)}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:23px;font-weight:800;margin-top:4px;letter-spacing:-.5px;text-align:start;line-height:1.2}
+.kpi .d{font-size:11px;font-weight:700;margin-top:2px;color:var(--ok)}
+.kpi .d.warn{color:var(--warn)}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin:16px 0;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;flex:none}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs button:hover:not(.on){background:#F7F3EC}
+
+/* ===== tables ===== */
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
+table.tbl th{text-align:start;font-size:11px;font-weight:800;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#FCFAF6;white-space:nowrap}
+table.tbl td{padding:11px 12px;border-bottom:1px solid #F6F1E8;vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tr:hover td{background:#FDFBF7}
+table.tbl .num{font-variant-numeric:tabular-nums}
+.low-row td{background:#FFFAF0}
+.out-row td{background:#FDF4F2}
+
+/* ===== toast ===== */
+.toasts{position:fixed;bottom:20px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:200;pointer-events:none}
+.toast{background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:700;box-shadow:var(--sh-2);animation:up .25s ease;max-width:90vw}
+.toast.ok{background:#0C6B4C}
+.toast.err{background:#B3352C}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+
+/* ===== sheet ===== */
+.sheet-bg{position:fixed;inset:0;background:rgba(11,31,25,.42);z-index:150;display:grid;align-items:end;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--bg);border-radius:24px 24px 0 0;max-width:var(--max);width:100%;margin:auto;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:slide .25s ease;max-height:88vh;overflow:auto}
+@keyframes slide{from{transform:translateY(30px)}}
+.sheet h3{font-size:17px;margin-bottom:4px}
+
+/* ===== empty ===== */
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty .ico{width:64px;height:64px;border-radius:20px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 12px}
+.empty .ico svg{width:30px;height:30px;stroke:var(--muted2);display:block}
+.empty h3{font-size:15px;color:var(--ink);margin-bottom:4px}
+.empty p{font-size:12.5px}
+
+/* ===== misc ===== */
+.hr{height:1px;background:var(--line);margin:14px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:700}
+.banner-note{background:var(--brand-l);border:1px solid #CFE0D6;border-radius:14px;padding:11px 13px;font-size:12px;color:#0A4231;font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.banner-note.warn{background:var(--amber-l);border-color:#F3DFBA;color:#8A5F13}
+.banner-note svg{width:16px;height:16px;flex:none;margin-top:1px}
+.copybox{display:flex;align-items:center;gap:8px;background:#FCFAF6;border:1px dashed var(--line);border-radius:11px;padding:7px 10px;font-size:12px;font-weight:700}
+.sql-out{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sql-out table{width:100%;border-collapse:collapse;font-size:11.5px}
+.sql-out th,.sql-out td{padding:6px 9px;border-bottom:1px solid #F6F1E8;text-align:start;white-space:nowrap}
+.sql-out th{background:#FCFAF6;position:sticky;top:0;font-weight:800;font-size:10.5px;color:var(--muted)}
+.qbtn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:11px;font-weight:700;color:var(--ink2)}
+.qbtn:hover{background:#F7F3EC}
+pre.code{background:#0B1F19;color:#D6EBE0;border-radius:12px;padding:12px;font-size:11px;overflow:auto;line-height:1.6;max-height:280px;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:600px){.wrap{padding:0 13px}.store .art{width:78px;height:78px}.prods{gap:10px}}
+
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <a href="#/" data-view="customer">العميل</a>
+  <a href="#/merchant" data-view="merchant">المتجر</a>
+  <a href="#/driver" data-view="driver">المندوب</a>
+  <a href="#/admin" data-view="admin">الإدارة</a>
+  <span class="spacer"></span>
+  <span class="tag">DEMO</span>
+  <span style="font-size:11px;color:#7FA593;white-space:nowrap">طلقات · طلقة وتوصل</span>
+</div>
+<div id="app"></div>
+<div class="toasts"></div>
+<script>
+/* ---- data.js ---- */
+/* ================= Talqat demo — seed data (all fictional) ================= */
+const S = (id, ar, en, cat, area_ar, area_en, rating, prep, fee, min, open, art, a, b, tags_ar, tags_en, desc_ar, desc_en) =>
+  ({ id, name_ar: ar, name_en: en, category: cat, area_ar, area_en, rating, prep_minutes: prep, delivery_fee: fee, min_order: min, is_open: open, art, c1: a, c2: b, tags_ar, tags_en, desc_ar, desc_en });
+const P = (id, store, ar, en, price, desc_ar, desc_en, sec_ar, sec_en, art) =>
+  ({ id, store_id: store, name_ar: ar, name_en: en, price, desc_ar, desc_en, section_ar: sec_ar, section_en: sec_en, is_available: 1, art });
+const M = (id, cat, ar, en, unit_ar, unit_en, price, stock, low, art) =>
+  ({ id, category_id: cat, name_ar: ar, name_en: en, unit_ar, unit_en, price, stock_qty: stock, low_stock_at: low, art });
+
+const SEED = {
+  meta: { seq: 1049, version: 1 },
+
+  store_categories: [
+    { id: 'all', name_ar: 'الكل', name_en: 'All', icon: 'grid' },
+    { id: 'food', name_ar: 'مطاعم', name_en: 'Restaurants', icon: 'burger' },
+    { id: 'grocery', name_ar: 'بقالة', name_en: 'Grocery', icon: 'basket' },
+    { id: 'sweets', name_ar: 'حلويات', name_en: 'Sweets', icon: 'sweet' },
+    { id: 'coffee', name_ar: 'قهوة', name_en: 'Coffee', icon: 'coffee' },
+    { id: 'pharmacy', name_ar: 'صيدلية', name_en: 'Pharmacy', icon: 'pill' },
+  ],
+
+  stores: [
+    S('st-burger', 'برجر هاوس', 'Burger House', 'food', 'المعادي', 'Maadi', 4.6, 25, 15, 60, 1, 'burger', '#F2A93B', '#E4633F',
+      ['برجر', 'ساندوتشات', 'أمريكان'], ['Burgers', 'Sandwiches', 'American'],
+      'برجر طازج على الجريل كل يوم، عيش بينز محمّص وبطاطس مقرمشة.', 'Fresh off the grill daily, toasted buns and crispy fries.'),
+    S('st-koshary', 'كشري الأصيل', 'Koshary El Aseel', 'food', 'وسط البلد', 'Downtown', 4.4, 30, 12, 40, 1, 'bowl', '#E4633F', '#C9871F',
+      ['كشري', 'مصري', 'أكل بيتي'], ['Koshary', 'Egyptian', 'Home food'],
+      'كشري بالوصفة القديمة، عدس و rice ومكرونة وصلصة حارة على مزاجك.', 'Old-school koshary with lentils, rice, pasta and spicy sauce.'),
+    S('st-sushi', 'سوشي لاب', 'Sushi Lab', 'food', 'الزمالك', 'Zamalek', 4.7, 40, 25, 150, 1, 'sushi', '#0E7C5A', '#0A5B42',
+      ['سوشي', 'ياباني', 'سي فود'], ['Sushi', 'Japanese', 'Seafood'],
+      'رولات تُحضّر عند الطلب، أرز مخلل وأسماك تصل صباح كل يوم.', 'Rolls made to order, seasoned rice and fish delivered fresh each morning.'),
+    S('st-shawarma', 'شاورما الشام', 'Shawarma El Sham', 'food', 'مدينة نصر', 'Nasr City', 4.5, 20, 10, 50, 1, 'wrap', '#C9871F', '#8A5F13',
+      ['شاورما', 'سوري', 'ساندوتشات'], ['Shawarma', 'Syrian', 'Sandwiches'],
+      'شاورما دجاج ولحمة على الفحم، مع تومية وخبز صاج.', 'Charcoal chicken and beef shawarma with garlic dip and saj bread.'),
+    S('st-grill', 'مشويات البلد', 'Balad Grill', 'food', 'المعادي', 'Maadi', 4.3, 45, 20, 120, 0, 'grill', '#8A5F13', '#5C3A0C',
+      ['مشويات', 'كفتة', 'مصري'], ['Grills', 'Kofta', 'Egyptian'],
+      'كفتة وريش وفراخ مشوية على الفحم، مع أرز وسلطات.', 'Kofta, ribs and grilled chicken over charcoal with rice and salads.'),
+    S('st-sweets', 'حلويات الشام', 'Sham Sweets', 'sweets', 'المعادي', 'Maadi', 4.8, 35, 20, 80, 1, 'sweet', '#B3548A', '#7A2E5B',
+      ['بقلاوة', 'كنافة', 'شرقي'], ['Baklava', 'Konafa', 'Oriental'],
+      'بقلاوة وكنافة بالفستق، تُحضّر بالميزان وتوصلك طازة.', 'Pistachio baklava and konafa, sold by weight and delivered fresh.'),
+    S('st-coffee', 'قهوة وبس', 'Coffee Only', 'coffee', 'المعادي', 'Maadi', 4.9, 15, 10, 40, 1, 'coffee', '#6B4A2F', '#3E2A19',
+      ['قهوة', 'اسبريسو', 'كولد برو'], ['Coffee', 'Espresso', 'Cold brew'],
+      'تحميص خاص وحبوب مختصة، من غير أي إضافات.', 'House roast and specialty beans, nothing else.'),
+    S('st-pharmacy', 'صيدلية النور', 'Al Nour Pharmacy', 'pharmacy', 'المعادي', 'Maadi', 4.6, 25, 15, 0, 1, 'pill', '#2F6FED', '#1B4BB8',
+      ['دواء', 'عناية', 'مستلزمات'], ['Medicine', 'Care', 'Supplies'],
+      'صيدلية مرخّصة، توصيل مستلزمات العناية والأدوية بدون وصفة.', 'Licensed pharmacy delivering care products and OTC medicine.'),
+    S('st-mart', 'إنستوك', 'Instock', 'grocery', 'المعادي', 'Maadi', 4.7, 30, 10, 100, 1, 'basket', '#0E7C5A', '#12A176',
+      ['بقالة', 'سوبرماركت', 'أسعار السوق'], ['Grocery', 'Supermarket', 'Market prices'],
+      'بقالة كاملة بأسعار السوق ومخزون بيتحدّث لحظة بلحظة.', 'A full grocery with market prices and stock that updates live.'),
+  ],
+
+  products: [
+    // Burger House
+    P('pr-b1', 'st-burger', 'كلاسيك برجر', 'Classic Burger', 145, 'لحمة ١٥٠ جرام، جبنة شيدر، خس، طماطم، صوص البيت.', '150g beef, cheddar, lettuce, tomato, house sauce.', 'برجر', 'Burgers', 'burger'),
+    P('pr-b2', 'st-burger', 'دبل تشيز برجر', 'Double Cheese Burger', 195, 'قطعتين لحمة وشيدر مضاعف.', 'Two patties with double cheddar.', 'برجر', 'Burgers', 'burger'),
+    P('pr-b3', 'st-burger', 'تشيكن كرسبي', 'Crispy Chicken', 135, 'صدور فراخ مقرمشة مع مايونيز حار.', 'Crispy chicken breast with spicy mayo.', 'برجر', 'Burgers', 'chicken'),
+    P('pr-b4', 'st-burger', 'بطاطس مقلية', 'French Fries', 45, 'بطاطس طازة مقرمشة مع توابل البيت.', 'Fresh crispy fries with house seasoning.', 'إضافات', 'Sides', 'snack'),
+    P('pr-b5', 'st-burger', 'أصابع موزاريلا', 'Mozzarella Sticks', 70, '٦ قطع موزاريلا مقرمشة.', 'Six crispy mozzarella sticks.', 'إضافات', 'Sides', 'cheese'),
+    P('pr-b6', 'st-burger', 'ميلك شيك شوكولاتة', 'Chocolate Milkshake', 65, 'آيس كريم وشوكولاتة بلجيكي.', 'Ice cream with Belgian chocolate.', 'مشروبات', 'Drinks', 'juice'),
+    // Koshary
+    P('pr-k1', 'st-koshary', 'كشري وسط', 'Koshary Medium', 55, 'عدس، أرز، مكرونة، حمص، صلصة وتقلية.', 'Lentils, rice, pasta, chickpeas, sauce and fried onions.', 'كشري', 'Koshary', 'bowl'),
+    P('pr-k2', 'st-koshary', 'كشري كبير', 'Koshary Large', 70, 'نفس الوصفة بحجم أكبر.', 'The same recipe, larger.', 'كشري', 'Koshary', 'bowl'),
+    P('pr-k3', 'st-koshary', 'كشري باللحمة', 'Koshary with Beef', 110, 'كشري كبير مع قطع لحمة مشوية.', 'Large koshary with grilled beef pieces.', 'كشري', 'Koshary', 'meat'),
+    P('pr-k4', 'st-koshary', 'طبق تقلية زيادة', 'Extra Fried Onions', 15, 'تقلية مقرمشة على جنب.', 'Extra crispy fried onions.', 'إضافات', 'Sides', 'snack'),
+    P('pr-k5', 'st-koshary', 'رز بلبن', 'Rice Pudding', 35, 'رز بلبن بالقشطة والقرفة.', 'Rice pudding with cream and cinnamon.', 'حلو', 'Dessert', 'sweet'),
+    // Sushi
+    P('pr-s1', 'st-sushi', 'كالي فورنيا رول', 'California Roll', 180, '٨ قطع كابوريا، أفوكادو، خيار، سمسم.', '8 pieces: crab, avocado, cucumber, sesame.', 'رولات', 'Rolls', 'sushi'),
+    P('pr-s2', 'st-sushi', 'سبايسي تونا رول', 'Spicy Tuna Roll', 210, 'تونة حمراء مع صوص سبايسي.', 'Red tuna with spicy sauce.', 'رولات', 'Rolls', 'sushi'),
+    P('pr-s3', 'st-sushi', 'سالمون نيجيري', 'Salmon Nigiri', 165, '٦ قطع سالمون على أرز مخلل.', 'Six salmon pieces on seasoned rice.', 'نيجيري', 'Nigiri', 'sushi'),
+    P('pr-s4', 'st-sushi', 'إيدامامي', 'Edamame', 60, 'فول صويا بالملح البحري.', 'Soy beans with sea salt.', 'مقبلات', 'Starters', 'veg'),
+    P('pr-s5', 'st-sushi', 'ميسو شوربة', 'Miso Soup', 55, 'شوربة ميسو بالتوفو والأعشاب البحرية.', 'Miso soup with tofu and seaweed.', 'مقبلات', 'Starters', 'bowl'),
+    // Shawarma
+    P('pr-sh1', 'st-shawarma', 'شاورما دجاج ساندوتش', 'Chicken Shawarma Sandwich', 75, 'خبز صاج، تومية، مخلل، بطاطس.', 'Saj bread, garlic dip, pickles, fries.', 'شاورما', 'Shawarma', 'wrap'),
+    P('pr-sh2', 'st-shawarma', 'شاورما لحمة ساندوتش', 'Beef Shawarma Sandwich', 95, 'لحمة متبلة مع طحينة وبصل.', 'Marinated beef with tahini and onion.', 'شاورما', 'Shawarma', 'wrap'),
+    P('pr-sh3', 'st-shawarma', 'وجبة شاورما دجاج', 'Chicken Shawarma Meal', 140, 'ساندوتشين + بطاطس + مشروب.', 'Two sandwiches, fries and a drink.', 'وجبات', 'Meals', 'wrap'),
+    P('pr-sh4', 'st-shawarma', 'حمص بالطحينة', 'Hummus', 45, 'حمص كريمي مع زيت زيتون.', 'Creamy hummus with olive oil.', 'مقبلات', 'Starters', 'bowl'),
+    // Grill
+    P('pr-g1', 'st-grill', 'كفتة مشوية', 'Grilled Kofta', 165, 'نصف كيلو كفتة على الفحم مع أرز.', 'Half kilo of charcoal kofta with rice.', 'مشويات', 'Grills', 'grill'),
+    P('pr-g2', 'st-grill', 'ريش ضاني', 'Lamb Ribs', 240, 'ريش ضاني متبلة ومشوية.', 'Marinated grilled lamb ribs.', 'مشويات', 'Grills', 'meat'),
+    P('pr-g3', 'st-grill', 'فراخ مشوية', 'Grilled Chicken', 190, 'فرخة كاملة متبلة بالتوابل.', 'Whole chicken with spice marinade.', 'مشويات', 'Grills', 'chicken'),
+    P('pr-g4', 'st-grill', 'سلطة خضراء', 'Green Salad', 35, 'خس وطماطم وخيار بليمون.', 'Lettuce, tomato, cucumber with lemon.', 'سلطات', 'Salads', 'salad'),
+    // Sweets
+    P('pr-sw1', 'st-sweets', 'بقلاوة بالفستق (نص كيلو)', 'Pistachio Baklava (500g)', 210, 'طبقات رقيقة وفستق حلبي.', 'Thin layers with Aleppo pistachio.', 'شرقي', 'Oriental', 'sweet'),
+    P('pr-sw2', 'st-sweets', 'كنافة بالقشطة (نص كيلو)', 'Konafa with Cream (500g)', 180, 'كنافة طازة بالقشطة والقطر.', 'Fresh konafa with cream and syrup.', 'شرقي', 'Oriental', 'sweet'),
+    P('pr-sw3', 'st-sweets', 'بسبوسة', 'Basbousa', 90, 'بسبوسة بالسميد والليمون.', 'Semolina basbousa with lemon.', 'شرقي', 'Oriental', 'sweet'),
+    P('pr-sw4', 'st-sweets', 'غريبة', 'Ghorayeba', 75, 'غريبة سادة تذوب في البق.', 'Plain shortbread that melts.', 'شرقي', 'Oriental', 'sweet'),
+    // Coffee
+    P('pr-c1', 'st-coffee', 'لاتيه', 'Latte', 55, 'اسبريسو مزدوج مع حليب مبخّر.', 'Double espresso with steamed milk.', 'قهوة', 'Coffee', 'coffee'),
+    P('pr-c2', 'st-coffee', 'كولد برو', 'Cold Brew', 60, 'تنقيط بارد ١٨ ساعة.', '18-hour cold drip.', 'قهوة', 'Coffee', 'coffee'),
+    P('pr-c3', 'st-coffee', 'أمريكانو', 'Americano', 45, 'اسبريسو مع ماء ساخن.', 'Espresso with hot water.', 'قهوة', 'Coffee', 'coffee'),
+    P('pr-c4', 'st-coffee', 'كرواسون', 'Croissant', 40, 'زبدة فرنسية، مخبوز كل صباح.', 'French butter, baked every morning.', 'مخبوزات', 'Bakery', 'bread'),
+    // Pharmacy
+    P('pr-ph1', 'st-pharmacy', 'باراسيتامول ٥٠٠', 'Paracetamol 500mg', 25, '٢٠ قرص، مسكّن وخافض حرارة.', '20 tablets, pain and fever relief.', 'أدوية بدون وصفة', 'OTC', 'pill'),
+    P('pr-ph2', 'st-pharmacy', 'فيتامين سي فوار', 'Vitamin C Effervescent', 85, '٢٠ قرص فوار ١٠٠٠ مجم.', '20 effervescent tablets, 1000mg.', 'فيتامينات', 'Vitamins', 'pill'),
+    P('pr-ph3', 'st-pharmacy', 'كمامات طبية (٥٠)', 'Medical Masks (50)', 65, 'علبة ٥٠ كمامة ثلاث طبقات.', 'Box of 50 three-layer masks.', 'مستلزمات', 'Supplies', 'care'),
+    P('pr-ph4', 'st-pharmacy', 'مطهر يدين', 'Hand Sanitizer', 40, '٢٥٠ مل، كحول ٧٠٪.', '250ml, 70% alcohol.', 'عناية', 'Care', 'care'),
+  ],
+
+  mart_categories: [
+    { id: 'mc-veg', name_ar: 'خضار وفاكهة', name_en: 'Fruits & Veg', icon: 'veg', sort: 1 },
+    { id: 'mc-dairy', name_ar: 'ألبان وأجبان', name_en: 'Dairy', icon: 'milk', sort: 2 },
+    { id: 'mc-bakery', name_ar: 'مخبوزات', name_en: 'Bakery', icon: 'bread', sort: 3 },
+    { id: 'mc-drinks', name_ar: 'مشروبات', name_en: 'Drinks', icon: 'water', sort: 4 },
+    { id: 'mc-pantry', name_ar: 'بقالة جافة', name_en: 'Pantry', icon: 'can', sort: 5 },
+    { id: 'mc-meat', name_ar: 'لحوم ودواجن', name_en: 'Meat & Poultry', icon: 'meat', sort: 6 },
+    { id: 'mc-clean', name_ar: 'منظفات', name_en: 'Cleaning', icon: 'clean', sort: 7 },
+    { id: 'mc-care', name_ar: 'عناية شخصية', name_en: 'Personal care', icon: 'care', sort: 8 },
+  ],
+
+  mart_items: [
+    M('mi-1', 'mc-veg', 'طماطم بلدي', 'Tomatoes', 'كيلو', '1 kg', 18, 42, 10, 'tomato'),
+    M('mi-2', 'mc-veg', 'خيار', 'Cucumber', 'كيلو', '1 kg', 15, 6, 8, 'cucumber'),
+    M('mi-3', 'mc-veg', 'موز', 'Bananas', 'كيلو', '1 kg', 32, 24, 8, 'banana'),
+    M('mi-4', 'mc-veg', 'تفاح أحمر', 'Red Apples', 'كيلو', '1 kg', 65, 0, 6, 'apple'),
+    M('mi-5', 'mc-veg', 'برتقال', 'Oranges', 'كيلو', '1 kg', 22, 31, 8, 'orange'),
+    M('mi-6', 'mc-veg', 'بطاطس', 'Potatoes', 'كيلو', '1 kg', 14, 55, 10, 'potato'),
+    M('mi-7', 'mc-veg', 'بصل', 'Onions', 'كيلو', '1 kg', 12, 4, 8, 'onion'),
+    M('mi-8', 'mc-veg', 'ليمون', 'Lemons', 'نص كيلو', '500 g', 16, 18, 6, 'orange'),
+    M('mi-9', 'mc-dairy', 'لبن جهينة ١ لتر', 'Juhayna Milk 1L', '١ لتر', '1 L', 38, 60, 12, 'milk'),
+    M('mi-10', 'mc-dairy', 'لبن بودرة ٤٠٠ جم', 'Milk Powder 400g', '٤٠٠ جم', '400 g', 145, 12, 5, 'milk'),
+    M('mi-11', 'mc-dairy', 'جبنة بيضاء ٥٠٠ جم', 'White Cheese 500g', '٥٠٠ جم', '500 g', 92, 9, 10, 'cheese'),
+    M('mi-12', 'mc-dairy', 'زبادي طبيعي (٤)', 'Plain Yogurt (4)', '٤ علب', '4 cups', 34, 26, 8, 'yogurt'),
+    M('mi-13', 'mc-dairy', 'زبدة ٢٥٠ جم', 'Butter 250g', '٢٥٠ جم', '250 g', 118, 0, 5, 'cheese'),
+    M('mi-14', 'mc-bakery', 'عيش بلدي (٥)', 'Baladi Bread (5)', '٥ أرغفة', '5 loaves', 12, 88, 20, 'bread'),
+    M('mi-15', 'mc-bakery', 'توست أبيض', 'White Toast', 'رغيف', 'loaf', 28, 22, 8, 'toast'),
+    M('mi-16', 'mc-bakery', 'كرواسون بالشوكولاتة', 'Chocolate Croissant', 'قطعة', 'piece', 22, 7, 6, 'croissant'),
+    M('mi-17', 'mc-drinks', 'مياه معدنية ١.٥ لتر', 'Mineral Water 1.5L', '١.٥ لتر', '1.5 L', 9, 120, 24, 'water'),
+    M('mi-18', 'mc-drinks', 'بيبسي ١ لتر', 'Pepsi 1L', '١ لتر', '1 L', 28, 40, 12, 'soda'),
+    M('mi-19', 'mc-drinks', 'عصير برتقال طبيعي', 'Fresh Orange Juice', '١ لتر', '1 L', 48, 14, 6, 'juice'),
+    M('mi-20', 'mc-drinks', 'شاي ليبتون ١٠٠ فتلة', 'Lipton Tea 100 bags', '١٠٠ فتلة', '100 bags', 78, 18, 6, 'tea'),
+    M('mi-21', 'mc-drinks', 'قهوة تركي ٢٠٠ جم', 'Turkish Coffee 200g', '٢٠٠ جم', '200 g', 84, 11, 5, 'coffee'),
+    M('mi-22', 'mc-pantry', 'أرز مصري ١ كجم', 'Egyptian Rice 1kg', '١ كجم', '1 kg', 42, 35, 10, 'rice'),
+    M('mi-23', 'mc-pantry', 'مكرونة إسباجتي ٤٠٠ جم', 'Spaghetti 400g', '٤٠٠ جم', '400 g', 19, 48, 12, 'pasta'),
+    M('mi-24', 'mc-pantry', 'زيت عافية ١ لتر', 'Cooking Oil 1L', '١ لتر', '1 L', 95, 20, 8, 'oil'),
+    M('mi-25', 'mc-pantry', 'سكر ١ كجم', 'Sugar 1kg', '١ كجم', '1 kg', 34, 44, 10, 'can'),
+    M('mi-26', 'mc-pantry', 'تونة قطع ١٨٠ جم', 'Canned Tuna 180g', '١٨٠ جم', '180 g', 46, 30, 10, 'can'),
+    M('mi-27', 'mc-pantry', 'بيض (٣٠)', 'Eggs (30)', '٣٠ بيضة', '30 eggs', 155, 16, 6, 'egg'),
+    M('mi-28', 'mc-meat', 'صدور فراخ طازة', 'Fresh Chicken Breast', 'كيلو', '1 kg', 195, 8, 6, 'chicken'),
+    M('mi-29', 'mc-meat', 'لحمة مفرومة', 'Minced Beef', 'كيلو', '1 kg', 380, 0, 4, 'meat'),
+    M('mi-30', 'mc-meat', 'دجاج كامل', 'Whole Chicken', '١.٢ كجم', '1.2 kg', 175, 12, 5, 'chicken'),
+    M('mi-31', 'mc-clean', 'سائل غسيل الأطباق', 'Dish Soap', '١ لتر', '1 L', 58, 22, 8, 'spray'),
+    M('mi-32', 'mc-clean', 'منظف أرضيات ٢ لتر', 'Floor Cleaner 2L', '٢ لتر', '2 L', 72, 5, 6, 'spray'),
+    M('mi-33', 'mc-clean', 'مناديل مطبخ (٢)', 'Kitchen Tissue (2)', '٢ رول', '2 rolls', 44, 33, 10, 'tissue'),
+    M('mi-34', 'mc-clean', 'مسحوق غسيل ٣ كجم', 'Laundry Powder 3kg', '٣ كجم', '3 kg', 165, 9, 5, 'detergent'),
+    M('mi-35', 'mc-care', 'شامبو ٤٠٠ مل', 'Shampoo 400ml', '٤٠٠ مل', '400 ml', 88, 17, 6, 'soda'),
+    M('mi-36', 'mc-care', 'معجون أسنان', 'Toothpaste', '١٠٠ مل', '100 ml', 42, 27, 8, 'tube'),
+    M('mi-37', 'mc-care', 'صابون (٤)', 'Bar Soap (4)', '٤ قطع', '4 bars', 36, 3, 6, 'soap'),
+    M('mi-38', 'mc-care', 'حفاضات أطفال (٣٦)', 'Baby Diapers (36)', '٣٦ قطعة', '36 pcs', 235, 6, 4, 'diaper'),
+  ],
+
+  drivers: [
+    { id: 'dr-1', name: 'حسن مصطفى', name_en: 'Hassan Mostafa', phone: '+201000000101', vehicle_ar: 'موتوسيكل', vehicle_en: 'Motorbike', status: 'online' },
+    { id: 'dr-2', name: 'كريم عبد الله', name_en: 'Karim Abdallah', phone: '+201000000102', vehicle_ar: 'موتوسيكل', vehicle_en: 'Motorbike', status: 'online' },
+    { id: 'dr-3', name: 'سيد إبراهيم', name_en: 'Sayed Ibrahim', phone: '+201000000103', vehicle_ar: 'عجلة', vehicle_en: 'Bicycle', status: 'offline' },
+    { id: 'dr-4', name: 'أمير فتحي', name_en: 'Amir Fathy', phone: '+201000000104', vehicle_ar: 'عربية', vehicle_en: 'Car', status: 'online' },
+  ],
+
+  customers: [
+    { id: 'cu-1', name_ar: 'نور', name_en: 'Nour', phone: '+201201353050', email: 'demo@talqat.app' },
+  ],
+
+  addresses: [
+    { id: 'ad-1', customer_id: 'cu-1', label_ar: 'البيت', label_en: 'Home', text_ar: '١٢ شارع ٩، المعادي، القاهرة', text_en: '12 Street 9, Maadi, Cairo', area_ar: 'المعادي', area_en: 'Maadi' },
+    { id: 'ad-2', customer_id: 'cu-1', label_ar: 'الشغل', label_en: 'Work', text_ar: '٥ شارع التسعين، القاهرة الجديدة', text_en: '5 90th Street, New Cairo', area_ar: 'القاهرة الجديدة', area_en: 'New Cairo' },
+  ],
+
+  promos: [
+    { code: 'TALQAT50', type: 'fixed', value: 50, min_order: 100, active: 1, desc_ar: '٥٠ جنيه خصم على أول طلب', desc_en: 'EGP 50 off your first order' },
+    { code: 'MART10', type: 'percent', value: 10, min_order: 150, active: 1, desc_ar: '١٠٪ خصم على إنستوك', desc_en: '10% off Instock' },
+    { code: 'WEEKEND', type: 'fixed', value: 25, min_order: 75, active: 0, desc_ar: '٢٥ جنيه خصم نهاية الأسبوع', desc_en: 'EGP 25 off weekends' },
+  ],
+
+  orders: [],
+  order_items: [],
+  order_events: [],
+  stock_movements: [],
+  cart: null,
+};
+
+/* two delivered history orders + one live order waiting for the merchant */
+function seedOrders() {
+  const mk = (code, store, items, status, minsAgo, driver) => {
+    const id = 'ord-' + code.toLowerCase();
+    const sub = items.reduce((s, it) => s + it.unit_price * it.qty, 0);
+    const fee = SEED.stores.find(s => s.id === store).delivery_fee;
+    const placed = new Date(Date.now() - minsAgo * 60000).toISOString();
+    const o = {
+      id, code, customer_id: 'cu-1', store_id: store, status, subtotal: sub, delivery_fee: fee, discount: 0,
+      total: sub + fee, payment_method: 'cash', address_id: 'ad-1', driver_id: driver || null,
+      placed_at: placed, accepted_at: null, ready_at: null, picked_at: null, delivered_at: null,
+      cancelled_at: null, note_ar: '', note_en: '', rating: null,
+    };
+    items.forEach((it, i) => SEED.order_items.push({
+      id: `${id}-i${i + 1}`, order_id: id, product_id: it.product_id || null, mart_item_id: it.mart_item_id || null,
+      name_ar: it.name_ar, name_en: it.name_en, qty: it.qty, unit_price: it.unit_price, line_total: it.unit_price * it.qty,
+    }));
+    const flow = ['pending', 'accepted', 'ready', 'picked', 'delivered'];
+    const upto = flow.indexOf(status);
+    const stepMin = 4;
+    flow.slice(0, upto + 1).forEach((s, i) => {
+      const at = new Date(Date.now() - (minsAgo - i * stepMin) * 60000).toISOString();
+      SEED.order_events.push({ id: `${id}-e${i + 1}`, order_id: id, status: s, at, note_ar: '', note_en: '' });
+      if (s === 'accepted') o.accepted_at = at;
+      if (s === 'ready') o.ready_at = at;
+      if (s === 'picked') o.picked_at = at;
+      if (s === 'delivered') o.delivered_at = at;
+    });
+    SEED.orders.push(o);
+    return o;
+  };
+  mk('TQ-1046', 'st-burger', [
+    { product_id: 'pr-b1', name_ar: 'كلاسيك برجر', name_en: 'Classic Burger', qty: 2, unit_price: 145 },
+    { product_id: 'pr-b4', name_ar: 'بطاطس مقلية', name_en: 'French Fries', qty: 2, unit_price: 45 },
+  ], 'delivered', 260, 'dr-1');
+  mk('TQ-1047', 'st-mart', [
+    { mart_item_id: 'mi-9', name_ar: 'لبن جهينة ١ لتر', name_en: 'Juhayna Milk 1L', qty: 3, unit_price: 38 },
+    { mart_item_id: 'mi-14', name_ar: 'عيش بلدي (٥)', name_en: 'Baladi Bread (5)', qty: 2, unit_price: 12 },
+    { mart_item_id: 'mi-27', name_ar: 'بيض (٣٠)', name_en: 'Eggs (30)', qty: 1, unit_price: 155 },
+  ], 'delivered', 120, 'dr-2');
+  mk('TQ-1048', 'st-shawarma', [
+    { product_id: 'pr-sh1', name_ar: 'شاورما دجاج ساندوتش', name_en: 'Chicken Shawarma Sandwich', qty: 2, unit_price: 75 },
+    { product_id: 'pr-sh4', name_ar: 'حمص بالطحينة', name_en: 'Hummus', qty: 1, unit_price: 45 },
+  ], 'pending', 3, null);
+}
+seedOrders();
+
+/* ---- icons.js ---- */
+/* ================= Icons: one consistent line-art set, drawn for this demo ================= */
+const ICONS = {
+  /* --- UI --- */
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  cart:'<path d="M4 5h2.2l2.1 10.2a2 2 0 0 0 2 1.6h7.3a2 2 0 0 0 2-1.5L21 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>',
+  home:'<path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10v9.2h11V10"/><path d="M10 19.2v-4.4h4v4.4"/>',
+  bag:'<path d="M6 8h12l-1 11.2H7L6 8Z"/><path d="M9.2 8V6.6a2.8 2.8 0 0 1 5.6 0V8"/>',
+  receipt:'<path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2v-17Z"/><path d="M9 8.5h6M9 12h6"/>',
+  user:'<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.7-3.6 3.6-5.6 7-5.6s6.3 2 7 5.6"/>',
+  star:'<path d="m12 4 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8L12 4Z"/>',
+  clock:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.9"/>',
+  bike:'<circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M6 17l4-6h5l3 6M9 11h5"/>',
+  chevron:'<path d="m9 5 7 7-7 7"/>',
+  chevronDown:'<path d="m5 9 7 7 7-7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  pin:'<path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+  phone:'<path d="M6 3.8h3l1.5 4-2 1.5a11 11 0 0 0 6.2 6.2l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.9a2 2 0 0 1 2-2.1Z"/>',
+  arrowLeft:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+  globe:'<circle cx="12" cy="12" r="8.2"/><path d="M4 12h16M12 3.8c2.4 2.2 3.6 5 3.6 8.2s-1.2 6-3.6 8.2c-2.4-2.2-3.6-5-3.6-8.2S9.6 6 12 3.8Z"/>',
+  trash:'<path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/>',
+  edit:'<path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m14 6 4 4"/>',
+  box:'<path d="M3.5 8 12 4l8.5 4-8.5 4-8.5-4Z"/><path d="M3.5 8v8L12 20l8.5-4V8"/>',
+  chart:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V7M17 20v-9"/>',
+  store:'<path d="M4 9h16v10H4V9Z"/><path d="M4 9 6 4h12l2 5"/><path d="M9 19v-5h6v5"/>',
+  users:'<circle cx="9" cy="9" r="3.2"/><path d="M3 19c.6-3.2 3-4.8 6-4.8s5.4 1.6 6 4.8"/><path d="M16 6.2a3 3 0 0 1 0 5.8M17.4 14.6c2 .5 3.2 2 3.6 4.4"/>',
+  database:'<ellipse cx="12" cy="6.2" rx="7.5" ry="2.8"/><path d="M4.5 6.2v11.6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6.2"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+  download:'<path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M5 19h14"/>',
+  refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4.5H15"/>',
+  alert:'<path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.4v.2"/>',
+  info:'<circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.5M12 8.2v.2"/>',
+  copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',
+  truck:'<path d="M3 7h10v9H3z"/><path d="M13 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
+  spark:'<path d="M12 3.5 13.7 9l5.5 1.7L13.7 12.4 12 18l-1.7-5.6L4.8 10.7 10.3 9 12 3.5Z"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.8l1.9 1.1M17.2 15.1l1.9 1.1M4.9 16.2l1.9-1.1M17.2 8.9l1.9-1.1"/>',
+  logout:'<path d="M14 5H6v14h8"/><path d="M17 8.5 20.5 12 17 15.5M11 12h9"/>',
+  play:'<path d="M8 5.5 18 12 8 18.5v-13Z"/>',
+  wallet:'<rect x="3.5" y="6" width="17" height="12.5" rx="3"/><path d="M3.5 10h17"/><circle cx="17" cy="14.2" r="1.1"/>',
+  cash:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.4"/>',
+  card:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M6.5 14.5h3"/>',
+  timer:'<circle cx="12" cy="13.5" r="6.8"/><path d="M12 10v3.6l2.4 1.5M9.5 3.5h5"/>',
+
+  /* --- food & grocery art --- */
+  burger:'<path d="M4.5 10.5c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6"/><path d="M4 13h16"/><path d="M4.5 16.5h15"/><path d="M5 20h14c.6-2.4-1-3.5-2.5-3.5h-9C6 16.5 4.4 17.6 5 20Z"/>',
+  bowl:'<path d="M3.5 11h17c0 5-3.8 8.5-8.5 8.5S3.5 16 3.5 11Z"/><path d="M8 7.5c0-1.4 1.2-2.5 2.6-2.5M13.4 8.6c0-1.2 1-2.2 2.3-2.2"/>',
+  sushi:'<rect x="3.5" y="12" width="8" height="7" rx="3"/><path d="M3.5 14.5h8"/><rect x="13" y="8.5" width="7.5" height="10.5" rx="3"/><path d="M13 12h7.5"/>',
+  wrap:'<path d="M6 19.5 15.5 4.5c2.6.9 4 3.6 3 6.2L11 21 6 19.5Z"/><path d="M9.5 14.5c2 .6 4.2.4 5.9-.8"/>',
+  grill:'<path d="M4 8.5h16"/><path d="M6 12h12"/><path d="M8 15.5h8"/><path d="M9 19h6"/>',
+  sweet:'<path d="M12 3.5 20 12l-8 8.5L4 12l8-8.5Z"/><path d="M8 12h8M12 8v8"/>',
+  coffee:'<path d="M5 8h11v6.5a4.5 4.5 0 0 1-4.5 4.5H9.5A4.5 4.5 0 0 1 5 14.5V8Z"/><path d="M16 9.5h1.8a2.5 2.5 0 0 1 0 5H16"/><path d="M8 4.5c0 1 .8 1.2.8 2M11.5 4c0 1 .8 1.2.8 2"/>',
+  pill:'<rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="m9 8.5 6 6.5"/>',
+  basket:'<path d="M4 9.5h16l-1.6 9.2a2 2 0 0 1-2 1.7H7.6a2 2 0 0 1-2-1.7L4 9.5Z"/><path d="M8.5 9.5 10 4M15.5 9.5 14 4"/><path d="M9.5 13v4M14.5 13v4"/>',
+  veg:'<path d="M12 20c-4 0-6.5-2.6-6.5-6C5.5 9.6 8.5 6 12 4c3.5 2 6.5 5.6 6.5 10 0 3.4-2.5 6-6.5 6Z"/><path d="M12 20V8"/>',
+  fruit:'<circle cx="12" cy="14" r="6"/><path d="M12 8V5.5c0-1 1-1.6 2-1.5"/>',
+  milk:'<path d="M8 3.5h8v3l1.5 2.5v11.5h-11V9L8 6.5v-3Z"/><path d="M6.5 12h11"/>',
+  cheese:'<path d="M3.5 15.5 12 7l8.5 8.5-8.5 2.5-8.5-2.5Z"/><circle cx="9" cy="14" r="1"/><circle cx="14.5" cy="13.6" r=".8"/>',
+  bread:'<path d="M4 12c0-4 2-6.5 8-6.5s8 2.5 8 6.5c0 2.2-1.2 3-3 3l-1 5H8l-1-5c-1.8 0-3-.8-3-3Z"/>',
+  water:'<path d="M8 4h8l-.8 15.2a2 2 0 0 1-2 1.8h-2.4a2 2 0 0 1-2-1.8L8 4Z"/><path d="M8.4 10.5h7.2"/>',
+  juice:'<path d="M7 4h10l-1.6 15.2a2 2 0 0 1-2 1.8h-2.8a2 2 0 0 1-2-1.8L7 4Z"/><path d="M17 6.5h2.5"/><path d="M9 10h6"/>',
+  tea:'<path d="M5 8h11v7a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8Z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 4.5c0 1 .8 1.2.8 2"/>',
+  can:'<rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M6 8h12M6 16h12"/>',
+  rice:'<path d="M5 10h14l-1.5 9.5h-11L5 10Z"/><path d="M8 10c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/>',
+  oil:'<path d="M9 3.5h6v3l2 3v10.5H7V9.5l2-3v-3Z"/><path d="M7 12.5h10"/>',
+  egg:'<path d="M12 20c-3.6 0-6-3-6-7.2C6 8.4 8.8 4 12 4s6 4.4 6 8.8C18 17 15.6 20 12 20Z"/>',
+  chicken:'<path d="M15 5.5c3 1 4.5 4.2 3 7.2-1 2-3.2 3.4-5.6 3.4L8 20l-1.6-1.6 3.6-3.6C9 12.2 10 9.6 11.8 8c1-1 2-1.9 3.2-2.5Z"/><circle cx="16.2" cy="8.4" r=".9"/>',
+  meat:'<path d="M14.5 4.5c3.4 0 5.8 2.6 5.8 6 0 4-3.4 7-7.4 7-3.6 0-6.4-2-7.2-5.2L3.5 9l2-2 3.6 1.6c1.4-2.5 3.1-4.1 5.4-4.1Z"/><circle cx="15.6" cy="9.4" r="1.4"/>',
+  clean:'<path d="M9 3.5h6v5H9z"/><path d="M7.5 8.5h9l1 11.5h-11l1-11.5Z"/><path d="M11 12.5h2"/>',
+  care:'<path d="M8 3.5h8v4l-1.5 2v11h-5v-11L8 7.5v-4Z"/><path d="M9.5 12.5h5"/>',
+  tissue:'<rect x="5" y="9" width="14" height="11" rx="2.5"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+  snack:'<path d="M5 20 9.5 5h5L19 20H5Z"/><path d="M7.2 14h9.6"/>',
+  salad:'<path d="M3.5 12h17c0 4.6-3.8 8-8.5 8s-8.5-3.4-8.5-8Z"/><path d="M8 8.5c1-2 3-3 5-2.5M13 9c1-1.6 2.6-2.2 4-1.8"/>',
+  orange:'<circle cx="12" cy="14" r="6"/><path d="M12 8V6.2c0-.8.6-1.4 1.4-1.4M12.2 6.4c1-1.4 2.6-1.8 3.8-1.2"/>',
+  tomato:'<circle cx="12" cy="14" r="6.2"/><path d="M12 7.8c0-1.6.8-2.8 2-3.4M9.4 7.2c.8-1 2-1.6 3.2-1.4 1.2-.2 2.4.4 3.2 1.4"/>',
+  banana:'<path d="M6 6.5c0 6 4 10.5 10 11.5 1.6.3 2.4-1.2 1.6-2.4C15 11.5 11.6 7.4 7.4 5.6 6.4 5.2 6 5.6 6 6.5Z"/><path d="M6 6.5 5 4.6"/>',
+  apple:'<circle cx="12" cy="14.2" r="5.8"/><path d="M12 8.6V6.2c0-.8.6-1.4 1.4-1.4M12.4 6.6c1.2-1.6 2.8-2 4-1.4"/>',
+  potato:'<ellipse cx="12" cy="12.5" rx="7" ry="5.4" transform="rotate(-18 12 12.5)"/><circle cx="9.6" cy="11.6" r=".7"/><circle cx="13.6" cy="14" r=".7"/><circle cx="14.4" cy="10.8" r=".6"/>',
+  cucumber:'<rect x="3.6" y="8.4" width="16.8" height="7.2" rx="3.6" transform="rotate(-28 12 12)"/><path d="M8.6 12.4h.2M12 10.6h.2M15.2 12.8h.2"/>',
+  onion:'<circle cx="12" cy="14" r="5.6"/><path d="M12 8.4c0-1.6-.6-2.8-1.8-3.6M12 8.4c0-1.6.6-2.8 1.8-3.6M9 12c1.4-1 4.6-1 6 0M9 16c1.4 1 4.6 1 6 0"/>',
+  soda:'<path d="M9.6 3.5h4.8v3.2l1.6 2.6v9.2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9.2l1.6-2.6V3.5Z"/><path d="M8 12.5h8"/>',
+  pasta:'<path d="M6 4.5c3.6 2 8.4 2 12 0M6 8.5c3.6 2 8.4 2 12 0M6 12.5c3.6 2 8.4 2 12 0M6 16.5c3.6 2 8.4 2 12 0"/>',
+  spray:'<path d="M9 9h5v11H9z"/><path d="M10.4 9V6h2.2v3"/><path d="M12.6 6h2.4l2 1.2-2 1.2h-2.4"/><path d="M7 4.5h.2M7 7h.2M6.4 6h.2"/>',
+  tube:'<path d="M8.4 6h7.2l.8 12.4a1.6 1.6 0 0 1-1.6 1.6H9.2a1.6 1.6 0 0 1-1.6-1.6L8.4 6Z"/><path d="M9.6 3.5h4.8V6H9.6z"/>',
+  soap:'<rect x="5" y="9" width="14" height="8.6" rx="4.3"/><path d="M7.4 9c.6-2 2-3 4-3M15 4.2h.2M17.6 6h.2M12.6 3h.2"/>',
+  croissant:'<path d="M4 15.5c0-4.4 3.6-8 8-8s8 3.6 8 8c0 1.4-1.4 2.4-2.8 1.8-1.8-.8-3.2-1.2-5.2-1.2s-3.4.4-5.2 1.2C5.4 17.9 4 16.9 4 15.5Z"/><path d="M9 9.4c.6 1.6.8 3.2.6 5M15 9.4c-.6 1.6-.8 3.2-.6 5"/>',
+  yogurt:'<path d="M6.5 8.5h11l-1 10.2a1.6 1.6 0 0 1-1.6 1.4H9.1a1.6 1.6 0 0 1-1.6-1.4L6.5 8.5Z"/><path d="M5.6 6.2h12.8v2.3H5.6z"/>',
+  toast:'<path d="M6 10.5c0-2.8 2-5 6-5s6 2.2 6 5V19H6v-8.5Z"/><path d="M9 13.5c1.8 1 4.2 1 6 0"/>',
+  detergent:'<path d="M6 4.5h12v15H6z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>',
+  diaper:'<path d="M4.5 9h15v5.5c0 3-3.4 5-7.5 5s-7.5-2-7.5-5V9Z"/><path d="M8.5 9c0 3 1.5 5 3.5 5s3.5-2 3.5-5"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+};
+
+function ic(name, extra = '') {
+  const body = ICONS[name] || ICONS.box;
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="${extra}" aria-hidden="true">${body}</svg>`;
+}
+function artIc(name, size = 44) {
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.box}</svg>`;
+}
+const LOGO = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 17.9c1.5-4.7 4.3-8.4 8.6-10.9l2.5 2.5c-2.5 4.3-6.2 7.1-10.9 8.6l-.2-.2Z" fill="#C7F53F"/><circle cx="17.7" cy="6.3" r="1.5" fill="#C7F53F"/><path d="M4.4 19.6 3.1 20.9" stroke="#C7F53F" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const STREAK = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.6 17.4c1.3-4.2 3.8-7.5 7.6-9.7l2.2 2.2c-2.2 3.8-5.5 6.3-9.7 7.6l-.1-.1Z" fill="currentColor"/><circle cx="17.9" cy="6.2" r="1.35" fill="currentColor"/><path d="M5.6 19 4.5 20.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
+/* ---- i18n.js ---- */
+/* ================= i18n ================= */
+const I18N = {
+  'nav.home': ['الرئيسية', 'Home'],
+  'nav.mart': ['إنستوك', 'Instock'],
+  'nav.orders': ['طلباتي', 'Orders'],
+  'nav.account': ['حسابي', 'Account'],
+  'nav.merchant': ['المتجر', 'Merchant'],
+  'nav.driver': ['المندوب', 'Driver'],
+  'nav.admin': ['الإدارة', 'Admin'],
+  'nav.customer': ['العميل', 'Customer'],
+  'demo.tag': ['عرض تجريبي', 'Demo'],
+  'app.tagline': ['طلقة وتوصل', 'One shot, delivered'],
+  'deliverTo': ['التوصيل إلى', 'Deliver to'],
+  'search.ph': ['دوّر على مطعم أو صنف', 'Search restaurants or dishes'],
+  'search.mart.ph': ['دوّر في إنستوك', 'Search Instock'],
+  'hero.title': ['طلقة واحدة… وتوصلك', 'One shot, and it is at your door'],
+  'hero.sub': ['خصم ٥٠ جنيه على أول طلب فوق ١٠٠ جنيه', 'EGP 50 off your first order over 100'],
+  'hero.use': ['استخدم كود', 'Use code'],
+  'mart.title': ['إنستوك', 'Instock'],
+  'mart.sub': ['بقالة كاملة بأسعار السوق، ومخزون بيتحدّث لحظيًا', 'A full grocery at market prices, with stock that updates live'],
+  'mart.cta': ['تسوق الآن', 'Shop now'],
+  'mart.live': ['مباشر', 'Live'],
+  'mart.fast': ['توصيل ٣٠ دقيقة', '30-min delivery'],
+  'mart.fresh': ['طازج يوميًا', 'Fresh daily'],
+  'sec.stores': ['متاجر قريبة منك', 'Nearby stores'],
+  'sec.allStores': ['كل المتاجر', 'All stores'],
+  'sec.cats': ['الأقسام', 'Categories'],
+  'sec.popular': ['الأكثر طلبًا', 'Popular'],
+  'store.min': ['أقل طلب', 'Min'],
+  'store.delivery': ['توصيل', 'Delivery'],
+  'store.closed': ['مقفول', 'Closed'],
+  'store.open': ['مفتوح', 'Open'],
+  'store.menu': ['المنيو', 'Menu'],
+  'store.add': ['أضف', 'Add'],
+  'store.closedNote': ['المتجر مقفول دلوقتي — تقدر تتفرج على المنيو وتطلب لما يفتح', 'This store is closed right now. You can browse the menu and order when it opens.'],
+  'cart.title': ['السلة', 'Your cart'],
+  'cart.empty': ['السلة فاضية', 'Your cart is empty'],
+  'cart.emptySub': ['اختار حاجة من مطعم أو من إنستوك وابدأ', 'Pick something from a restaurant or Instock'],
+  'cart.subtotal': ['المجموع', 'Subtotal'],
+  'cart.fee': ['التوصيل', 'Delivery'],
+  'cart.discount': ['الخصم', 'Discount'],
+  'cart.total': ['الإجمالي', 'Total'],
+  'cart.checkout': ['إتمام الطلب', 'Checkout'],
+  'cart.clear': ['فضّي السلة', 'Clear cart'],
+  'cart.switch': ['السلة فيها حاجة من متجر تاني. نفضيها ونبدأ من جديد؟', 'Your cart has items from another store. Clear it and start over?'],
+  'cart.view': ['عرض السلة', 'View cart'],
+  'cart.items': ['صنف', 'items'],
+  'cart.added': ['اتضاف للسلة', 'Added to cart'],
+  'checkout.title': ['تأكيد الطلب', 'Confirm order'],
+  'checkout.address': ['عنوان التوصيل', 'Delivery address'],
+  'checkout.payment': ['طريقة الدفع', 'Payment method'],
+  'checkout.notes': ['ملاحظات للمتجر', 'Notes for the store'],
+  'checkout.notesPh': ['مثال: من غير بصل', 'e.g. no onions'],
+  'checkout.place': ['تأكيد الطلب', 'Place order'],
+  'checkout.promo': ['كود الخصم', 'Promo code'],
+  'checkout.apply': ['تطبيق', 'Apply'],
+  'pay.cash': ['كاش عند التسليم', 'Cash on delivery'],
+  'pay.card': ['بطاقة بنكية (تجريبي)', 'Card (demo)'],
+  'pay.wallet': ['محفظة طلقات', 'Talqat wallet'],
+  'pay.mock': ['الدفع الإلكتروني وهمي في الديمو', 'Online payment is mocked in this demo'],
+  'promo.ok': ['تم تطبيق الكود', 'Promo applied'],
+  'promo.bad': ['الكود مش موجود', 'Unknown code'],
+  'promo.off': ['الكود موقوف', 'Code is inactive'],
+  'promo.min': ['الكود محتاج طلب بـ', 'Minimum order for this code is'],
+  'promo.none': ['من غير كود', 'No code'],
+  'order.placed': ['تم استلام طلبك', 'Order received'],
+  'order.placedSub': ['المتجر بيراجع الطلب دلوقتي', 'The store is reviewing your order'],
+  'order.track': ['تتبّع الطلب', 'Track order'],
+  'order.eta': ['الوقت المتوقع', 'ETA'],
+  'order.driver': ['المندوب', 'Driver'],
+  'order.items': ['تفاصيل الطلب', 'Order details'],
+  'order.cancel': ['إلغاء الطلب', 'Cancel order'],
+  'order.cancelled': ['تم إلغاء الطلب', 'Order cancelled'],
+  'order.again': ['اطلب تاني', 'Order again'],
+  'order.contact': ['اتصل', 'Call'],
+  'order.placedAt': ['وقت الطلب', 'Placed at'],
+  'order.code': ['كود الطلب', 'Order code'],
+  'orders.title': ['طلباتي', 'My orders'],
+  'orders.empty': ['مفيش طلبات لسه', 'No orders yet'],
+  'orders.emptySub': ['أول طلب يظهر هنا مع حالة التوصيل', 'Your first order will show up here with live status'],
+  'status.pending': ['بانتظار المتجر', 'Waiting for store'],
+  'status.accepted': ['قيد التحضير', 'Preparing'],
+  'status.ready': ['جاهز للتوصيل', 'Ready for pickup'],
+  'status.picked': ['مع المندوب', 'On the way'],
+  'status.delivered': ['تم التوصيل', 'Delivered'],
+  'status.rejected': ['مرفوض', 'Rejected'],
+  'status.cancelled': ['ملغي', 'Cancelled'],
+  'account.title': ['حسابي', 'My account'],
+  'account.addresses': ['العناوين', 'Addresses'],
+  'account.promos': ['أكواد الخصم', 'Promo codes'],
+  'account.lang': ['اللغة', 'Language'],
+  'account.views': ['أوضاع العرض', 'Demo views'],
+  'account.viewsSub': ['الديمو فيه أربع واجهات — جرّب كل واحدة', 'This demo has four surfaces. Try each one.'],
+  'account.reset': ['إعادة ضبط الديمو', 'Reset demo data'],
+  'account.resetSub': ['بيرجّع المخزون والطلبات لحالتها الأصلية', 'Restores stock and orders to their original state'],
+  'account.member': ['عميل ديمو', 'Demo customer'],
+  'mart.soldout': ['خلص', 'Sold out'],
+  'mart.low': ['آخر', 'Only'],
+  'mart.left': ['قطع', 'left'],
+  'mart.inStock': ['متوفر', 'In stock'],
+  'mart.outHint': ['الصنف خلص من المخزن، هيرجع لما نعيد التعبئة', 'Out of stock. It comes back after a restock.'],
+  'mart.restocked': ['تمت إعادة التعبئة', 'Restocked'],
+  'mart.cat': ['الأقسام', 'Categories'],
+  'mart.all': ['كل الأصناف', 'All items'],
+  'mart.results': ['نتيجة', 'results'],
+  'mart.noResults': ['مفيش نتائج', 'No results'],
+  'merchant.title': ['لوحة المتجر', 'Merchant dashboard'],
+  'merchant.sub': ['استقبل الطلبات، عدّل المنيو والمخزون', 'Accept orders, manage menu and stock'],
+  'merchant.store': ['المتجر', 'Store'],
+  'merchant.incoming': ['طلبات جديدة', 'New orders'],
+  'merchant.active': ['شغّالة', 'Active'],
+  'merchant.history': ['مكتملة', 'Completed'],
+  'merchant.accept': ['قبول الطلب', 'Accept'],
+  'merchant.reject': ['رفض', 'Reject'],
+  'merchant.ready': ['جاهز للتوصيل', 'Mark ready'],
+  'merchant.menu': ['المنيو والأسعار', 'Menu & prices'],
+  'merchant.stock': ['المخزون', 'Stock'],
+  'merchant.save': ['حفظ', 'Save'],
+  'merchant.available': ['متاح', 'Available'],
+  'merchant.paused': ['موقوف', 'Paused'],
+  'merchant.today': ['طلبات النهاردة', "Today's orders"],
+  'merchant.revenue': ['مبيعات النهاردة', "Today's sales"],
+  'merchant.pending': ['مستنية قبول', 'Awaiting accept'],
+  'merchant.noNew': ['مفيش طلبات جديدة دلوقتي', 'No new orders right now'],
+  'merchant.noNewSub': ['أي طلب جديد من العملاء يظهر هنا فورًا', 'New customer orders appear here instantly'],
+  'merchant.restock': ['تعبئة', 'Restock'],
+  'merchant.stockSaved': ['تم تحديث المخزون', 'Stock updated'],
+  'merchant.priceSaved': ['تم تحديث السعر', 'Price updated'],
+  'merchant.accepted': ['تم قبول الطلب', 'Order accepted'],
+  'merchant.rejected': ['تم رفض الطلب', 'Order rejected'],
+  'merchant.readyDone': ['الطلب جاهز للمندوب', 'Order is ready for a driver'],
+  'merchant.allItems': ['كل الأصناف', 'All items'],
+  'driver.title': ['شاشة المندوب', 'Driver app'],
+  'driver.sub': ['استلم التوصيلات وحدّث حالتها', 'Take deliveries and update their status'],
+  'driver.online': ['متصل', 'Online'],
+  'driver.offline': ['غير متصل', 'Offline'],
+  'driver.goOffline': ['وقّف الاستلام', 'Stop receiving'],
+  'driver.goOnline': ['ابدأ الاستلام', 'Start receiving'],
+  'merchant.none': ['مفيش طلبات في الحالة دي', 'Nothing here right now'],
+  'driver.jobs': ['توصيلات متاحة', 'Available deliveries'],
+  'driver.current': ['التوصيل الحالي', 'Current delivery'],
+  'driver.accept': ['استلام التوصيل', 'Accept delivery'],
+  'driver.picked': ['استلمت من المتجر', 'Picked up from store'],
+  'driver.delivered': ['تم التسليم للعميل', 'Delivered to customer'],
+  'driver.earnings': ['أرباح النهاردة', "Today's earnings"],
+  'driver.completed': ['توصيلات مكتملة', 'Completed'],
+  'driver.noJobs': ['مفيش توصيلات متاحة', 'No deliveries available'],
+  'driver.noJobsSub': ['لما متجر يخلّص طلب ويبقى جاهز، هيظهر هنا', 'When a store marks an order ready, it shows up here'],
+  'driver.offlineNote': ['انت غير متصل — ولّع «متصل» عشان تستلم توصيلات', 'You are offline. Switch to online to take deliveries.'],
+  'driver.pickup': ['الاستلام من', 'Pickup from'],
+  'driver.drop': ['التسليم في', 'Deliver to'],
+  'driver.fee': ['أجر التوصيل', 'Delivery fee'],
+  'driver.phone': ['الموبايل', 'Phone'],
+  'driver.jobAccepted': ['التوصيل بقى معاك', 'Delivery assigned to you'],
+  'admin.title': ['لوحة الإدارة', 'Admin dashboard'],
+  'admin.sub': ['نظرة كاملة على الطلبات والمتاجر والمخزون', 'Full view of orders, stores and stock'],
+  'admin.orders': ['الطلبات', 'Orders'],
+  'admin.stores': ['المتاجر', 'Stores'],
+  'admin.products': ['المنتجات', 'Products'],
+  'admin.drivers': ['المناديب', 'Drivers'],
+  'admin.db': ['قاعدة البيانات', 'Database'],
+  'admin.kpi.orders': ['طلبات النهاردة', 'Orders today'],
+  'admin.kpi.gmv': ['إجمالي المبيعات', 'Gross sales'],
+  'admin.kpi.stores': ['متاجر مفتوحة', 'Open stores'],
+  'admin.kpi.drivers': ['مناديب متصلين', 'Drivers online'],
+  'admin.kpi.low': ['أصناف قربت تخلص', 'Low stock'],
+  'admin.kpi.avg': ['متوسط الطلب', 'Avg order'],
+  'admin.stock': ['مخزون إنستوك', 'Instock stock'],
+  'admin.restock': ['+١٠', '+10'],
+  'admin.customer': ['العميل', 'Customer'],
+  'admin.code': ['الكود', 'Code'],
+  'admin.store': ['المتجر', 'Store'],
+  'admin.total': ['الإجمالي', 'Total'],
+  'admin.time': ['الوقت', 'Time'],
+  'admin.status': ['الحالة', 'Status'],
+  'admin.all': ['الكل', 'All'],
+  'admin.statusChanged': ['تم تغيير حالة الطلب', 'Order status updated'],
+  'admin.open': ['مفتوح', 'Open'],
+  'admin.closed': ['مقفول', 'Closed'],
+  'admin.saved': ['تم الحفظ', 'Saved'],
+  'admin.lowOnly': ['اللي قرب يخلص بس', 'Low stock only'],
+  'db.title': ['استعلام SQL مباشر', 'Live SQL console'],
+  'db.sub': ['قاعدة SQLite حقيقية بتتبني من بيانات الديمو الحالية. اكتب أي SELECT وشوف النتيجة.', 'A real SQLite database built from the current demo data. Run any SELECT.'],
+  'db.run': ['تشغيل', 'Run'],
+  'db.download': ['تنزيل ملف SQLite', 'Download SQLite file'],
+  'db.tables': ['الجداول', 'Tables'],
+  'db.rows': ['صف', 'rows'],
+  'db.schema': ['الاسكيما', 'Schema'],
+  'db.loading': ['بيحمّل محرك SQLite…', 'Loading SQLite engine…'],
+  'db.examples': ['أمثلة جاهزة', 'Examples'],
+  'db.results': ['صف في النتيجة', 'rows returned'],
+  'db.error': ['خطأ في الاستعلام', 'Query error'],
+  'db.offline': ['محرك SQLite مش متاح دلوقتي (محتاج إنترنت أول مرة). جرّب تنزيل ملف .sqlite من الريبو.', 'The SQLite engine is not available right now (needs network the first time). You can still download the .sqlite file from the repo.'],
+  'db.hint': ['كل الجداول: orders, order_items, order_events, stores, products, mart_items, drivers, customers, stock_movements, promos', 'Tables: orders, order_items, order_events, stores, products, mart_items, drivers, customers, stock_movements, promos'],
+  'common.back': ['رجوع', 'Back'],
+  'common.close': ['إغلاق', 'Close'],
+  'common.cancel': ['إلغاء', 'Cancel'],
+  'common.confirm': ['تأكيد', 'Confirm'],
+  'common.min': ['دقيقة', 'min'],
+  'common.egp': ['ج.م', 'EGP'],
+  'common.live': ['تحديث مباشر', 'Live'],
+  'common.demoNote': ['ديمو: الدفع وهمي، والبيانات محفوظة في المتصفح', 'Demo: payments are mocked, data lives in this browser'],
+  'common.none': ['مفيش', 'None'],
+  'common.yes': ['أيوه', 'Yes'],
+  'common.no': ['لأ', 'No'],
+  'common.today': ['النهاردة', 'Today'],
+  'common.order': ['طلب', 'order'],
+  'common.orders': ['طلبات', 'orders'],
+};
+function t(key) {
+  const row = I18N[key];
+  if (!row) return key;
+  return LANG === 'ar' ? row[0] : row[1];
+}
+function nm(obj, field) {
+  const ar = obj[field + '_ar'] ?? obj[field];
+  const en = obj[field + '_en'] ?? obj[field];
+  return LANG === 'ar' ? ar : (en || ar);
+}
+
+/* ---- schema.js ---- */
+/* ================= the database: schema + dump ================= */
+const SCHEMA_SQL = `-- طلقات · Talqat delivery demo — SQLite schema
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE customers (
+  id TEXT PRIMARY KEY, name_ar TEXT NOT NULL, name_en TEXT, phone TEXT, email TEXT
+);
+CREATE TABLE store_categories (
+  id TEXT PRIMARY KEY, name_ar TEXT NOT NULL, name_en TEXT, icon TEXT
+);
+CREATE TABLE stores (
+  id TEXT PRIMARY KEY,
+  name_ar TEXT NOT NULL, name_en TEXT,
+  category TEXT REFERENCES store_categories(id),
+  area_ar TEXT, area_en TEXT,
+  rating REAL DEFAULT 0, prep_minutes INTEGER DEFAULT 30,
+  delivery_fee INTEGER DEFAULT 0, min_order INTEGER DEFAULT 0,
+  is_open INTEGER DEFAULT 1
+);
+CREATE TABLE products (
+  id TEXT PRIMARY KEY,
+  store_id TEXT NOT NULL REFERENCES stores(id),
+  name_ar TEXT NOT NULL, name_en TEXT,
+  desc_ar TEXT, desc_en TEXT,
+  section_ar TEXT, section_en TEXT,
+  price INTEGER NOT NULL, is_available INTEGER DEFAULT 1
+);
+CREATE TABLE mart_categories (
+  id TEXT PRIMARY KEY, name_ar TEXT NOT NULL, name_en TEXT, icon TEXT, sort INTEGER DEFAULT 0
+);
+CREATE TABLE mart_items (
+  id TEXT PRIMARY KEY,
+  category_id TEXT NOT NULL REFERENCES mart_categories(id),
+  name_ar TEXT NOT NULL, name_en TEXT,
+  unit_ar TEXT, unit_en TEXT,
+  price INTEGER NOT NULL,
+  stock_qty INTEGER NOT NULL DEFAULT 0,
+  low_stock_at INTEGER NOT NULL DEFAULT 5
+);
+CREATE TABLE drivers (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, name_en TEXT, phone TEXT,
+  vehicle_ar TEXT, vehicle_en TEXT, status TEXT DEFAULT 'offline'
+);
+CREATE TABLE addresses (
+  id TEXT PRIMARY KEY, customer_id TEXT REFERENCES customers(id),
+  label_ar TEXT, label_en TEXT, text_ar TEXT, text_en TEXT, area_ar TEXT, area_en TEXT
+);
+CREATE TABLE orders (
+  id TEXT PRIMARY KEY, code TEXT UNIQUE NOT NULL,
+  customer_id TEXT REFERENCES customers(id),
+  store_id TEXT REFERENCES stores(id),
+  driver_id TEXT REFERENCES drivers(id),
+  status TEXT NOT NULL DEFAULT 'pending',
+  subtotal INTEGER NOT NULL, delivery_fee INTEGER DEFAULT 0, discount INTEGER DEFAULT 0,
+  total INTEGER NOT NULL, payment_method TEXT DEFAULT 'cash',
+  address_id TEXT REFERENCES addresses(id),
+  placed_at TEXT NOT NULL, accepted_at TEXT, ready_at TEXT, picked_at TEXT,
+  delivered_at TEXT, cancelled_at TEXT,
+  note_ar TEXT, note_en TEXT, rating INTEGER
+);
+CREATE TABLE order_items (
+  id TEXT PRIMARY KEY,
+  order_id TEXT NOT NULL REFERENCES orders(id),
+  product_id TEXT REFERENCES products(id),
+  mart_item_id TEXT REFERENCES mart_items(id),
+  name_ar TEXT, name_en TEXT,
+  qty INTEGER NOT NULL, unit_price INTEGER NOT NULL, line_total INTEGER NOT NULL
+);
+CREATE TABLE order_events (
+  id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id),
+  status TEXT NOT NULL, at TEXT NOT NULL, note_ar TEXT, note_en TEXT
+);
+CREATE TABLE stock_movements (
+  id TEXT PRIMARY KEY,
+  mart_item_id TEXT NOT NULL REFERENCES mart_items(id),
+  delta INTEGER NOT NULL, reason TEXT, order_id TEXT, at TEXT NOT NULL, balance_after INTEGER
+);
+CREATE TABLE promos (
+  code TEXT PRIMARY KEY, type TEXT NOT NULL, value INTEGER NOT NULL,
+  min_order INTEGER DEFAULT 0, active INTEGER DEFAULT 1, desc_ar TEXT, desc_en TEXT
+);
+
+-- views
+CREATE VIEW v_order_summary AS
+SELECT o.code, s.name_ar AS store_ar, s.name_en AS store_en, o.status, o.total,
+       o.payment_method, COALESCE(d.name, '—') AS driver, o.placed_at
+FROM orders o
+JOIN stores s ON s.id = o.store_id
+LEFT JOIN drivers d ON d.id = o.driver_id;
+
+CREATE VIEW v_low_stock AS
+SELECT m.id, m.name_ar, m.name_en, m.stock_qty, m.low_stock_at, c.name_ar AS category_ar
+FROM mart_items m JOIN mart_categories c ON c.id = m.category_id
+WHERE m.stock_qty <= m.low_stock_at
+ORDER BY m.stock_qty;
+
+CREATE VIEW v_store_sales AS
+SELECT s.name_ar AS store_ar, s.name_en AS store_en,
+       COUNT(o.id) AS delivered_orders, COALESCE(SUM(o.total), 0) AS revenue
+FROM stores s LEFT JOIN orders o ON o.store_id = s.id AND o.status = 'delivered'
+GROUP BY s.id;
+
+CREATE VIEW v_item_sales AS
+SELECT oi.name_ar, oi.name_en, SUM(oi.qty) AS qty_sold, SUM(oi.line_total) AS revenue
+FROM order_items oi JOIN orders o ON o.id = oi.order_id
+WHERE o.status = 'delivered'
+GROUP BY oi.name_ar
+ORDER BY qty_sold DESC;
+`;
+
+const TABLE_COLS = {
+  customers: ['id', 'name_ar', 'name_en', 'phone', 'email'],
+  store_categories: ['id', 'name_ar', 'name_en', 'icon'],
+  stores: ['id', 'name_ar', 'name_en', 'category', 'area_ar', 'area_en', 'rating', 'prep_minutes', 'delivery_fee', 'min_order', 'is_open'],
+  products: ['id', 'store_id', 'name_ar', 'name_en', 'desc_ar', 'desc_en', 'section_ar', 'section_en', 'price', 'is_available'],
+  mart_categories: ['id', 'name_ar', 'name_en', 'icon', 'sort'],
+  mart_items: ['id', 'category_id', 'name_ar', 'name_en', 'unit_ar', 'unit_en', 'price', 'stock_qty', 'low_stock_at'],
+  drivers: ['id', 'name', 'name_en', 'phone', 'vehicle_ar', 'vehicle_en', 'status'],
+  addresses: ['id', 'customer_id', 'label_ar', 'label_en', 'text_ar', 'text_en', 'area_ar', 'area_en'],
+  orders: ['id', 'code', 'customer_id', 'store_id', 'driver_id', 'status', 'subtotal', 'delivery_fee', 'discount', 'total', 'payment_method', 'address_id', 'placed_at', 'accepted_at', 'ready_at', 'picked_at', 'delivered_at', 'cancelled_at', 'note_ar', 'note_en', 'rating'],
+  order_items: ['id', 'order_id', 'product_id', 'mart_item_id', 'name_ar', 'name_en', 'qty', 'unit_price', 'line_total'],
+  order_events: ['id', 'order_id', 'status', 'at', 'note_ar', 'note_en'],
+  stock_movements: ['id', 'mart_item_id', 'delta', 'reason', 'order_id', 'at', 'balance_after'],
+  promos: ['code', 'type', 'value', 'min_order', 'active', 'desc_ar', 'desc_en'],
+};
+const TABLE_NAMES = Object.keys(TABLE_COLS);
+
+function sqlVal(v) {
+  if (v === null || v === undefined) return 'NULL';
+  if (typeof v === 'number') return String(v);
+  return "'" + String(v).replace(/'/g, "''") + "'";
+}
+function sqlDump(state) {
+  let out = 'BEGIN;\n';
+  TABLE_NAMES.forEach((tbl) => {
+    const rows = state[tbl] || [];
+    const cols = TABLE_COLS[tbl];
+    rows.forEach((row) => {
+      out += `INSERT INTO ${tbl} (${cols.join(', ')}) VALUES (${cols.map((c) => sqlVal(row[c])).join(', ')});\n`;
+    });
+  });
+  out += 'COMMIT;\n';
+  return out;
+}
+function tableCounts(state) {
+  return TABLE_NAMES.map((t) => [t, (state[t] || []).length]);
+}
+
+/* ---- core.js ---- */
+/* ================= core: state, helpers, layout ================= */
+const DB_KEY = 'talqat.db.v1';
+const LANG_KEY = 'talqat.lang';
+let LANG = (() => { try { return localStorage.getItem(LANG_KEY) || 'ar'; } catch (e) { return 'ar'; } })();
+let STATE = null;
+let ROUTE = { name: 'home', params: {}, query: {} };
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const egp = (n) => LANG === 'ar' ? `${Math.round(n).toLocaleString('en-US')} ج.م` : `EGP ${Math.round(n).toLocaleString('en-US')}`;
+const num = (n) => Number(n).toLocaleString('en-US');
+const nowISO = () => new Date().toISOString();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && s.meta && s.meta.version === SEED.meta.version) return s;
+    }
+  } catch (e) { }
+  return clone(SEED);
+}
+function saveState() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(STATE)); } catch (e) { }
+}
+function resetDemo() {
+  STATE = clone(SEED);
+  saveState();
+  toast(t('common.resetOk') || 'reset', 'ok');
+  render();
+}
+
+/* ---------- lookups ---------- */
+const storeById = (id) => STATE.stores.find((s) => s.id === id);
+const productById = (id) => STATE.products.find((p) => p.id === id);
+const martItemById = (id) => STATE.mart_items.find((m) => m.id === id);
+const martCatById = (id) => STATE.mart_categories.find((c) => c.id === id);
+const driverById = (id) => STATE.drivers.find((d) => d.id === id);
+const orderById = (id) => STATE.orders.find((o) => o.id === id);
+const orderByCode = (code) => STATE.orders.find((o) => o.code === code);
+const orderItems = (id) => STATE.order_items.filter((i) => i.order_id === id);
+const customer = () => STATE.customers[0];
+const isMart = (storeId) => storeId === 'st-mart';
+
+/* ---------- cart ---------- */
+function cartStore() { return STATE.cart ? storeById(STATE.cart.store_id) : null; }
+function cartCount() { return STATE.cart ? STATE.cart.lines.reduce((s, l) => s + l.qty, 0) : 0; }
+function cartSubtotal() { return STATE.cart ? STATE.cart.lines.reduce((s, l) => s + l.qty * l.unit_price, 0) : 0; }
+function cartFee() { const st = cartStore(); return st ? st.delivery_fee : 0; }
+function cartDiscount() {
+  const p = STATE.cart && STATE.cart.promo;
+  if (!p) return 0;
+  const promo = STATE.promos.find((x) => x.code === p && x.active);
+  if (!promo) return 0;
+  const sub = cartSubtotal();
+  if (sub < promo.min_order) return 0;
+  return promo.type === 'percent' ? Math.round(sub * promo.value / 100) : promo.value;
+}
+function cartTotal() { return Math.max(0, cartSubtotal() + cartFee() - cartDiscount()); }
+
+function addToCart(storeId, kind, id) {
+  const st = storeById(storeId);
+  if (!st || !st.is_open) { toast(t('store.closed'), 'err'); return; }
+  if (STATE.cart && STATE.cart.store_id !== storeId) {
+    if (!confirm(t('cart.switch'))) return;
+    STATE.cart = null;
+  }
+  if (!STATE.cart) STATE.cart = { store_id: storeId, lines: [], promo: null };
+  const src = kind === 'mart' ? martItemById(id) : productById(id);
+  if (!src) return;
+  if (kind === 'mart' && src.stock_qty <= 0) { toast(t('mart.outHint'), 'err'); return; }
+  const key = kind + ':' + id;
+  const line = STATE.cart.lines.find((l) => l.key === key);
+  if (line) {
+    if (kind === 'mart' && line.qty + 1 > src.stock_qty) { toast(t('mart.outHint'), 'err'); return; }
+    line.qty += 1;
+  } else {
+    STATE.cart.lines.push({
+      key, kind, id, qty: 1, unit_price: src.price,
+      name_ar: src.name_ar, name_en: src.name_en, art: src.art,
+    });
+  }
+  saveState(); render(); toast(t('cart.added') + ' · ' + nm(src, 'name'), 'ok');
+}
+function setQty(key, delta) {
+  if (!STATE.cart) return;
+  const line = STATE.cart.lines.find((l) => l.key === key);
+  if (!line) return;
+  if (line.kind === 'mart' && delta > 0) {
+    const item = martItemById(line.id);
+    if (item && line.qty + delta > item.stock_qty) { toast(t('mart.outHint'), 'err'); return; }
+  }
+  line.qty += delta;
+  if (line.qty <= 0) STATE.cart.lines = STATE.cart.lines.filter((l) => l.key !== key);
+  if (STATE.cart.lines.length === 0) STATE.cart = null;
+  saveState(); render();
+}
+function clearCart() { STATE.cart = null; saveState(); render(); }
+
+/* ---------- stock ---------- */
+function adjustStock(itemId, delta, reason, orderId) {
+  const item = martItemById(itemId);
+  if (!item) return;
+  item.stock_qty = Math.max(0, item.stock_qty + delta);
+  STATE.stock_movements.push({
+    id: 'sm-' + Math.random().toString(36).slice(2, 8), mart_item_id: itemId, delta,
+    reason, order_id: orderId || null, at: nowISO(), balance_after: item.stock_qty,
+  });
+}
+
+/* ---------- orders ---------- */
+const FLOW = ['pending', 'accepted', 'ready', 'picked', 'delivered'];
+function placeOrder({ addressId, payment, note }) {
+  if (!STATE.cart || !STATE.cart.lines.length) return null;
+  const st = cartStore();
+  const code = 'TQ-' + (STATE.meta.seq++);
+  const id = 'ord-' + code.toLowerCase();
+  const addr = STATE.addresses.find((a) => a.id === addressId) || STATE.addresses[0];
+  const sub = cartSubtotal(), fee = cartFee(), disc = cartDiscount();
+  const order = {
+    id, code, customer_id: customer().id, store_id: st.id, status: 'pending',
+    subtotal: sub, delivery_fee: fee, discount: disc, total: Math.max(0, sub + fee - disc),
+    payment_method: payment, address_id: addr.id, driver_id: null,
+    placed_at: nowISO(), accepted_at: null, ready_at: null, picked_at: null, delivered_at: null,
+    cancelled_at: null, note_ar: note || '', note_en: note || '', rating: null,
+  };
+  STATE.orders.push(order);
+  STATE.cart.lines.forEach((l, i) => {
+    STATE.order_items.push({
+      id: `${id}-i${i + 1}`, order_id: id,
+      product_id: l.kind === 'mart' ? null : l.id, mart_item_id: l.kind === 'mart' ? l.id : null,
+      name_ar: l.name_ar, name_en: l.name_en, qty: l.qty, unit_price: l.unit_price, line_total: l.qty * l.unit_price,
+    });
+    if (l.kind === 'mart') adjustStock(l.id, -l.qty, 'order', id);
+  });
+  STATE.order_events.push({ id: id + '-e1', order_id: id, status: 'pending', at: nowISO(), note_ar: '', note_en: '' });
+  STATE.cart = null;
+  saveState();
+  return order;
+}
+function setOrderStatus(order, status) {
+  if (!order || order.status === status) return;
+  if ((status === 'cancelled' || status === 'rejected') && FLOW.indexOf(order.status) < 3) {
+    orderItems(order.id).forEach((i) => { if (i.mart_item_id) adjustStock(i.mart_item_id, i.qty, status === 'rejected' ? 'reject' : 'cancel', order.id); });
+  }
+  order.status = status;
+  const stamp = { accepted: 'accepted_at', ready: 'ready_at', picked: 'picked_at', delivered: 'delivered_at', cancelled: 'cancelled_at' }[status];
+  if (stamp) order[stamp] = nowISO();
+  STATE.order_events.push({ id: order.id + '-e' + Date.now(), order_id: order.id, status, at: nowISO(), note_ar: '', note_en: '' });
+  saveState();
+  render();
+}
+function ordersToday() {
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  return STATE.orders.filter((o) => new Date(o.placed_at) >= d);
+}
+
+/* ---------- ui helpers ---------- */
+function toast(msg, kind) {
+  let box = document.querySelector('.toasts');
+  if (!box) { box = document.createElement('div'); box.className = 'toasts'; document.body.appendChild(box); }
+  const el = document.createElement('div');
+  el.className = 'toast ' + (kind || '');
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.3s'; setTimeout(() => el.remove(), 320); }, 2400);
+}
+const statusPill = (s) => `<span class="pill ${s}"><i class="dot"></i>${t('status.' + s)}</span>`;
+const livePill = () => `<span class="pill live"><i class="dot"></i>${t('common.live')}</span>`;
+function timeOf(iso) {
+  const d = new Date(iso);
+  return d.toLocaleTimeString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+function dayOf(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' });
+}
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 1) return LANG === 'ar' ? 'دلوقتي' : 'just now';
+  if (m < 60) return LANG === 'ar' ? `من ${m} د` : `${m}m ago`;
+  const h = Math.round(m / 60);
+  return LANG === 'ar' ? `من ${h} س` : `${h}h ago`;
+}
+function storeArt(st, cls) {
+  return `<div class="${cls}" style="--a:${st.c1};--b:${st.c2};color:#ffffffcc">${artIc(st.art, 52)}</div>`;
+}
+
+/* ---------- layout ---------- */
+function brandBar(opts = {}) {
+  const c = cartCount();
+  return `<header class="topbar"><div class="topbar-in">
+    <div class="brand"><span class="mark">${LOGO}</span>
+      <div><div>طلقات</div><div class="loc">${ic('pin', 'x')}<span>${t('deliverTo')}: ${esc(nm(STATE.addresses[0], 'area'))}</span></div></div>
+    </div>
+    <div class="row" style="margin-inline-start:auto;gap:8px">
+      <button class="icon-btn" data-act="lang" title="AR / EN"><span style="font-weight:800;font-size:12px">${LANG === 'ar' ? 'EN' : 'ع'}</span></button>
+      ${opts.hideCart ? '' : `<a class="icon-btn" href="#/cart">${ic('cart')}${c ? `<span class="badge">${c}</span>` : ''}</a>`}
+    </div>
+  </div></header>`;
+}
+function bottomNav(active) {
+  const c = cartCount();
+  const item = (href, key, icon) => `<a href="${href}" class="${active === key ? 'on' : ''}">${ic(icon)}<span>${t('nav.' + key)}</span>${key === 'orders' && c ? `<span class="badge">${c}</span>` : ''}</a>`;
+  return `<nav class="nav">${item('#/', 'home', 'home')}${item('#/mart', 'mart', 'basket')}${item('#/orders', 'orders', 'receipt')}${item('#/account', 'account', 'user')}</nav>`;
+}
+function cartBar() {
+  const n = cartCount();
+  if (!n) return '';
+  return `<div class="cart-bar"><div class="in">
+    <div><div class="l">${n} ${t('cart.items')} · ${esc(nm(cartStore(), 'name'))}</div><div class="tot">${egp(cartTotal())}</div></div>
+    <a href="#/checkout"><button>${t('cart.checkout')} ${ic('arrowLeft')}</button></a>
+  </div></div>`;
+}
+function customerShell(active, content, opts = {}) {
+  return `${brandBar(opts)}${content}${opts.hideBar ? '' : cartBar()}${bottomNav(active)}`;
+}
+function dashShell(active, title, sub, tabs, content) {
+  return `<div class="wrap wide page">
+    <div class="dash-head">
+      <div>
+        <div class="row" style="gap:9px"><span class="mark" style="width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,#1D2A23,#0B0D0C);display:grid;place-items:center">${LOGO}</span>
+        <h1>${esc(title)}</h1></div>
+        <p>${esc(sub)}</p>
+      </div>
+      <div class="row" style="gap:8px">
+        <button class="btn ghost sm" data-act="lang">${LANG === 'ar' ? 'English' : 'عربي'}</button>
+        <a class="btn ghost sm" href="#/">${ic('arrowLeft')} ${t('nav.customer')}</a>
+      </div>
+    </div>
+    ${tabs || ''}
+    ${content}
+  </div>`;
+}
+function tabsBar(items, active) {
+  return `<div class="tabs">${items.map(([key, label]) => `<button data-act="tab" data-tab="${key}" class="${active === key ? 'on' : ''}">${label}</button>`).join('')}</div>`;
+}
+function emptyState(icon, title, sub) {
+  return `<div class="empty"><div class="ico">${ic(icon)}</div><h3>${esc(title)}</h3><p>${esc(sub || '')}</p></div>`;
+}
+
+/* ---------- router ---------- */
+function parseHash() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, qs] = raw.split('?');
+  const parts = path.split('/').filter(Boolean);
+  const query = {};
+  (qs || '').split('&').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); query[k] = decodeURIComponent(v || ''); });
+  const name = parts[0] || 'home';
+  return { name, params: { id: parts[1], id2: parts[2] }, query, path };
+}
+function go(hash) { location.hash = hash; }
+function render() {
+  ROUTE = parseHash();
+  const view = VIEWS[ROUTE.name] || VIEWS.home;
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('app').innerHTML = view(ROUTE);
+  markDemoBar();
+  window.scrollTo({ top: 0 });
+}
+function markDemoBar() {
+  const map = { home: 'customer', mart: 'customer', store: 'customer', cart: 'customer', checkout: 'customer', order: 'customer', orders: 'customer', account: 'customer', merchant: 'merchant', driver: 'driver', admin: 'admin' };
+  const cur = map[ROUTE.name] || 'customer';
+  document.querySelectorAll('.demo-bar a').forEach((a) => a.classList.toggle('on', a.dataset.view === cur));
+}
+window.addEventListener('hashchange', render);
+window.addEventListener('storage', (e) => {
+  if (e.key !== DB_KEY) return;
+  STATE = loadState();
+  const ae = document.activeElement;
+  if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+  render();
+});
+
+/* ---- customer.js ---- */
+/* ================= customer surface ================= */
+function storeCard(st) {
+  const tags = (LANG === 'ar' ? st.tags_ar : st.tags_en).join(' · ');
+  return `<a class="store" href="#/store/${st.id}">
+    ${storeArt(st, 'art')}
+    <div class="body">
+      <div class="name">${esc(nm(st, 'name'))} ${st.is_open ? '' : `<span class="closed-tag">${t('store.closed')}</span>`}</div>
+      <div class="meta"><span>${esc(tags)}</span></div>
+      <div class="meta">
+        <i><span class="stars">★ ${st.rating}</span></i>
+        <i>${ic('clock')} ${st.prep_minutes} ${t('common.min')}</i>
+        <i>${ic('bike')} ${egp(st.delivery_fee)}</i>
+      </div>
+    </div>
+  </a>`;
+}
+
+function martStrip() {
+  return `<a class="mart-strip" href="#/mart">
+    <h3>${ic('basket')} ${t('mart.title')}</h3>
+    <p>${t('mart.sub')}</p>
+    <div class="mini"><span>${ic('clock')} ${t('mart.fast')}</span><span>${ic('spark')} ${t('mart.fresh')}</span></div>
+    <span class="glyph" style="color:#3E5220">${artIc('basket', 92)}</span>
+  </a>`;
+}
+
+const VIEWS = {};
+
+VIEWS.home = (r) => {
+  const cat = r.query.cat || 'all';
+  const stores = STATE.stores.filter((s) => cat === 'all' || s.category === cat);
+  const chips = STATE.store_categories.map((c) =>
+    `<a class="chip ${cat === c.id ? 'on' : ''}" href="#/?cat=${c.id}">${ic(c.icon)} ${esc(nm(c, 'name'))}</a>`).join('');
+  const content = `<div class="wrap page">
+    <div class="hero">
+      <h2>${t('hero.title')}</h2>
+      <p>${t('hero.sub')}</p>
+      <div class="code">${t('hero.use')} <b class="num">TALQAT50</b></div>
+      <span class="glyph" style="color:#C7F53F;opacity:.9">${artIc('spark', 104)}</span>
+    </div>
+    <div class="search">${ic('search')}<input id="q" data-act="search" placeholder="${t('search.ph')}" autocomplete="off"></div>
+    <div class="chips">${chips}</div>
+    ${martStrip()}
+    <div class="sec"><h2>${t('sec.stores')}</h2><span class="tiny muted">${stores.length}</span></div>
+    <div class="cards" id="store-list">${stores.map(storeCard).join('')}</div>
+    <p class="tiny muted center mt2">${t('common.demoNote')}</p>
+  </div>`;
+  return customerShell('home', content);
+};
+
+/* ---------- Instock grocery ---------- */
+function stockBadge(item) {
+  if (item.stock_qty <= 0) return `<span class="stock no">${t('mart.soldout')}</span>`;
+  if (item.stock_qty <= item.low_stock_at) return `<span class="stock low">${t('mart.low')} ${num(item.stock_qty)} ${t('mart.left')}</span>`;
+  return `<span class="stock ok">${t('mart.inStock')} ${num(item.stock_qty)}</span>`;
+}
+function cartQtyOf(kind, id) {
+  if (!STATE.cart) return 0;
+  const l = STATE.cart.lines.find((x) => x.key === kind + ':' + id);
+  return l ? l.qty : 0;
+}
+function addControl(storeId, kind, id, out) {
+  const q = cartQtyOf(kind, id);
+  if (out) return `<button class="add" disabled title="${t('mart.outHint')}">${ic('x')}</button>`;
+  if (q > 0) {
+    return `<div class="stepper"><button data-act="qty" data-key="${kind}:${id}" data-d="-1">−</button><span>${q}</span><button data-act="qty" data-key="${kind}:${id}" data-d="1">+</button></div>`;
+  }
+  return `<button class="add" data-act="add" data-store="${storeId}" data-kind="${kind}" data-id="${id}">+</button>`;
+}
+const TINT = {
+  'mc-veg': ['#EDF8E7', '#D9EFC9', '#3F6B2A'], 'mc-dairy': ['#EDF3FD', '#D9E7F9', '#2F4E86'],
+  'mc-bakery': ['#FDF4E5', '#F8E7C6', '#7A5320'], 'mc-drinks': ['#E9F7F6', '#D3EDEB', '#1F6660'],
+  'mc-pantry': ['#F8F3E9', '#EFE4CE', '#6B5730'], 'mc-meat': ['#FDEEE9', '#F9DBD1', '#8C3A2A'],
+  'mc-clean': ['#F0ECFB', '#E1D8F6', '#4A3B7A'], 'mc-care': ['#FDEDF4', '#F9DAE7', '#7A2E50'],
+};
+function martProduct(m) {
+  const out = m.stock_qty <= 0;
+  const tint = TINT[m.category_id] || ['#F3FAF6', '#E3F1EA', '#2F6B52'];
+  return `<div class="prod ${out ? 'out' : ''}" data-name="${esc((m.name_ar + ' ' + m.name_en).toLowerCase())}">
+    <div class="thumb" style="background:linear-gradient(150deg,${tint[0]},${tint[1]});color:${tint[2]}">${artIc(m.art, 44)}</div>
+    <h4>${esc(nm(m, 'name'))}</h4>
+    <div class="unit">${esc(nm(m, 'unit'))}</div>
+    <div class="row-between" style="gap:6px">${stockBadge(m)}</div>
+    <div class="foot"><span class="price">${egp(m.price)}</span>${addControl('st-mart', 'mart', m.id, out)}</div>
+  </div>`;
+}
+
+VIEWS.mart = (r) => {
+  const cat = r.query.cat || 'all';
+  const items = STATE.mart_items.filter((m) => cat === 'all' || m.category_id === cat);
+  const inStock = STATE.mart_items.filter((m) => m.stock_qty > 0).length;
+  const cats = STATE.mart_categories.map((c) => `<a class="chip ${cat === c.id ? 'on' : ''}" href="#/mart?cat=${c.id}">${ic(c.icon)} ${esc(nm(c, 'name'))}</a>`).join('');
+  const tiles = STATE.mart_categories.map((c) => {
+    const n = STATE.mart_items.filter((m) => m.category_id === c.id && m.stock_qty > 0).length;
+    return `<a class="cat-tile" href="#/mart?cat=${c.id}"><span class="ico">${ic(c.icon)}</span><span>${esc(nm(c, 'name'))}</span><span class="tiny muted">${n}</span></a>`;
+  }).join('');
+  const content = `<div class="wrap page">
+    <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#0F2A20,#0B0D0C);color:#fff;border:0">
+      <div class="row-between">
+        <div>
+          <div class="row" style="gap:8px"><h2 style="font-size:21px">${t('mart.title')}</h2>${livePill()}</div>
+          <p class="tiny" style="color:#B9C8BF;margin-top:4px">${t('mart.sub')}</p>
+        </div>
+        <span style="color:#C7F53F">${artIc('basket', 62)}</span>
+      </div>
+      <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="pill" style="background:#ffffff1a;color:#DCEBE2">${ic('clock')} ${t('mart.fast')}</span>
+        <span class="pill" style="background:#C7F53F1f;color:#E4FFA6">${inStock} ${LANG === 'ar' ? 'صنف متوفر' : 'items in stock'}</span>
+      </div>
+    </div>
+    <div class="search">${ic('search')}<input id="q" data-act="search" placeholder="${t('search.mart.ph')}" autocomplete="off"></div>
+    <div class="sec"><h2>${t('mart.cat')}</h2></div>
+    <div class="cat-tiles">${tiles}</div>
+    <div class="chips">${`<a class="chip ${cat === 'all' ? 'on' : ''}" href="#/mart">${t('mart.all')}</a>`}${cats}</div>
+    <div class="sec"><h2>${cat === 'all' ? t('mart.all') : esc(nm(martCatById(cat) || { name_ar: '', name_en: '' }, 'name'))}</h2>
+      <span class="tiny muted" id="res-count">${items.length} ${t('mart.results')}</span></div>
+    <div class="prods" id="prod-list">${items.map(martProduct).join('')}</div>
+    <div id="no-res" class="hide">${emptyState('search', t('mart.noResults'), '')}</div>
+    <p class="tiny muted center mt2">${LANG === 'ar' ? 'المخزون بيتحدّث لحظيًا: افتح المتجر في تاب تاني واطلب، وشوف الرقم بينقص هنا.' : 'Stock is live: open the merchant tab, place an order, and watch the numbers drop here.'}</p>
+  </div>`;
+  return customerShell('mart', content);
+};
+
+/* ---------- store page ---------- */
+VIEWS.store = (r) => {
+  const st = storeById(r.params.id);
+  if (!st) return customerShell('home', `<div class="wrap page">${emptyState('store', '—', '')}</div>`);
+  const items = STATE.products.filter((p) => p.store_id === st.id && p.is_available);
+  const sections = [...new Set(items.map((i) => nm(i, 'section')))];
+  const body = sections.map((sec) => `<div class="sec-label">${esc(sec)}</div>
+    <div class="stack">${items.filter((i) => nm(i, 'section') === sec).map((p) => `<div class="menu-item">
+      <div class="body"><h4>${esc(nm(p, 'name'))}</h4><p>${esc(nm(p, 'desc'))}</p><span class="price">${egp(p.price)}</span></div>
+      <div class="thumb">${artIc(p.art, 36)}</div>
+      ${addControl(st.id, 'product', p.id, false)}
+    </div>`).join('')}</div>`).join('');
+  const content = `<div class="wrap page">
+    <div class="store-head" style="--a:${st.c1};--b:${st.c2}">
+      <div class="row">
+        <div class="art">${artIc(st.art, 40)}</div>
+        <div>
+          <h2>${esc(nm(st, 'name'))}</h2>
+          <div class="meta"><span>★ ${st.rating}</span><span>${esc((LANG === 'ar' ? st.tags_ar : st.tags_en).join(' · '))}</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div>${ic('clock')} ${st.prep_minutes} ${t('common.min')}</div>
+        <div>${ic('bike')} ${egp(st.delivery_fee)}</div>
+        <div>${ic('bag')} ${t('store.min')} ${egp(st.min_order)}</div>
+      </div>
+    </div>
+    ${st.is_open ? '' : `<div class="banner-note warn mt">${ic('info')}<div>${t('store.closedNote')}</div></div>`}
+    ${body}
+    <p class="tiny muted center mt2">${t('common.demoNote')}</p>
+  </div>`;
+  return customerShell('home', content, { hideCart: false });
+};
+
+/* ---------- cart ---------- */
+function lineRow(l) {
+  return `<div class="menu-item">
+    <div class="thumb">${artIc(l.art || 'box', 34)}</div>
+    <div class="body"><h4>${esc(nm(l, 'name'))}</h4><span class="price">${egp(l.unit_price)} × ${l.qty} = ${egp(l.unit_price * l.qty)}</span></div>
+    <div class="stepper"><button data-act="qty" data-key="${l.key}" data-d="-1">−</button><span>${l.qty}</span><button data-act="qty" data-key="${l.key}" data-d="1">+</button></div>
+  </div>`;
+}
+VIEWS.cart = () => {
+  if (!STATE.cart || !STATE.cart.lines.length) {
+    return customerShell('home', `<div class="wrap page"><div class="card mt2">${emptyState('cart', t('cart.empty'), t('cart.emptySub'))}<a class="btn block mt" href="#/">${t('nav.home')}</a></div></div>`);
+  }
+  const st = cartStore();
+  const content = `<div class="wrap page">
+    <div class="sec"><h2>${t('cart.title')}</h2><button class="link" data-act="clear-cart">${t('cart.clear')}</button></div>
+    <div class="card" style="padding:10px">
+      <div class="row" style="padding:6px 6px 10px;gap:10px">${storeArt(st, 'art')}<div><div class="name" style="font-weight:800">${esc(nm(st, 'name'))}</div><div class="tiny muted">${st.prep_minutes} ${t('common.min')} · ${t('store.delivery')} ${egp(st.delivery_fee)}</div></div></div>
+      <div class="stack">${STATE.cart.lines.map(lineRow).join('')}</div>
+    </div>
+    <div class="card">
+      <div class="totals">
+        <div class="r"><span>${t('cart.subtotal')}</span><span>${egp(cartSubtotal())}</span></div>
+        <div class="r"><span>${t('cart.fee')}</span><span>${egp(cartFee())}</span></div>
+        ${cartDiscount() ? `<div class="r"><span>${t('cart.discount')} (${esc(STATE.cart.promo)})</span><span style="color:#1F9D6B">− ${egp(cartDiscount())}</span></div>` : ''}
+        <div class="r big"><span>${t('cart.total')}</span><span>${egp(cartTotal())}</span></div>
+      </div>
+      <a class="btn block mt" href="#/checkout">${t('cart.checkout')}</a>
+    </div>
+  </div>`;
+  return customerShell('home', content);
+};
+
+/* ---------- checkout ---------- */
+VIEWS.checkout = () => {
+  if (!STATE.cart || !STATE.cart.lines.length) { location.hash = '#/cart'; return ''; }
+  const st = cartStore();
+  const addr = STATE.addresses.map((a, i) => `<label class="radio ${i === 0 ? 'on' : ''}" data-act="pick" data-group="addr" data-id="${a.id}" style="margin-bottom:8px">
+    <input type="radio" name="addr" ${i === 0 ? 'checked' : ''}>
+    <div><div class="t">${esc(nm(a, 'label'))}</div><div class="s">${esc(nm(a, 'text'))}</div></div>
+  </label>`).join('');
+  const pay = [['cash', t('pay.cash'), 'cash'], ['card', t('pay.card'), 'card'], ['wallet', t('pay.wallet'), 'wallet']].map(([id, label, icon], i) =>
+    `<label class="radio ${i === 0 ? 'on' : ''}" data-act="pick" data-group="pay" data-id="${id}" style="margin-bottom:8px">
+      <input type="radio" name="pay" ${i === 0 ? 'checked' : ''}><span style="color:var(--brand)">${ic(icon)}</span>
+      <div><div class="t">${label}</div></div></label>`).join('');
+  const content = `<div class="wrap page">
+    <div class="sec"><a href="#/cart" class="link">${ic('arrowLeft')} ${t('cart.title')}</a><span class="tiny muted">${esc(nm(st, 'name'))}</span></div>
+    <h2 style="margin-bottom:10px">${t('checkout.title')}</h2>
+    <div class="card"><h3 style="margin-bottom:10px">${t('checkout.address')}</h3>${addr}</div>
+    <div class="card"><h3 style="margin-bottom:10px">${t('checkout.payment')}</h3>${pay}
+      <div class="banner-note">${ic('info')}<div>${t('pay.mock')}</div></div></div>
+    <div class="card"><h3 style="margin-bottom:10px">${t('checkout.notes')}</h3>
+      <textarea class="input" id="order-note" placeholder="${t('checkout.notesPh')}"></textarea></div>
+    <div class="card">
+      <div class="stack" style="gap:6px;margin-bottom:10px">${STATE.cart.lines.map((l) => `<div class="kv"><span class="k">${l.qty} × ${esc(nm(l, 'name'))}</span><span class="v">${egp(l.qty * l.unit_price)}</span></div>`).join('')}</div>
+      <div class="totals">
+        <div class="r"><span>${t('cart.subtotal')}</span><span>${egp(cartSubtotal())}</span></div>
+        <div class="r"><span>${t('cart.fee')}</span><span>${egp(cartFee())}</span></div>
+        ${cartDiscount() ? `<div class="r"><span>${t('cart.discount')}</span><span style="color:#1F9D6B">− ${egp(cartDiscount())}</span></div>` : ''}
+        <div class="r big"><span>${t('cart.total')}</span><span>${egp(cartTotal())}</span></div>
+      </div>
+      <button class="btn block mt" data-act="place-order">${t('checkout.place')} · ${egp(cartTotal())}</button>
+    </div>
+  </div>`;
+  return customerShell('home', content, { hideBar: true });
+};
+
+/* ---------- order tracking ---------- */
+VIEWS.order = (r) => {
+  const o = orderByCode(r.params.id);
+  if (!o) return customerShell('orders', `<div class="wrap page">${emptyState('receipt', '—', '')}</div>`);
+  const st = storeById(o.store_id);
+  const items = orderItems(o.id);
+  const drv = o.driver_id ? driverById(o.driver_id) : null;
+  const dead = o.status === 'cancelled' || o.status === 'rejected';
+  const cur = FLOW.indexOf(o.status);
+  const steps = [
+    ['pending', t('order.placed'), o.placed_at],
+    ['accepted', t('status.accepted'), o.accepted_at],
+    ['ready', t('status.ready'), o.ready_at],
+    ['picked', t('status.picked'), o.picked_at],
+    ['delivered', t('status.delivered'), o.delivered_at],
+  ];
+  const tl = steps.map(([s, label, at], i) => {
+    const done = cur > i, now = cur === i;
+    return `<div class="tl ${done ? 'done' : ''} ${now ? 'now' : ''}"><span class="dot"></span>
+      <div class="t">${label}</div><div class="s">${at ? timeOf(at) : (now ? ago(o.placed_at) : '—')}</div></div>`;
+  }).join('');
+  const content = `<div class="wrap page">
+    <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#0F2A20,#0B0D0C);color:#fff;border:0">
+      <div class="row-between"><div>
+        <div class="tiny" style="color:#B9C8BF">${t('order.code')}</div>
+        <div style="font-weight:800;font-size:20px" class="num">${o.code}</div>
+      </div><div>${dead ? statusPill(o.status) : livePill()}</div></div>
+      <div class="row-between mt">
+        <div><div class="tiny" style="color:#B9C8BF">${t('order.eta')}</div><div style="font-weight:800;font-size:17px">${st.prep_minutes + 10} ${t('common.min')}</div></div>
+        <div><div class="tiny" style="color:#B9C8BF">${t('cart.total')}</div><div style="font-weight:800;font-size:17px">${egp(o.total)}</div></div>
+        <div style="color:#C7F53F">${artIc(st.art, 54)}</div>
+      </div>
+    </div>
+    ${dead ? `<div class="banner-note warn mt">${ic('alert')}<div>${statusPill(o.status)}</div></div>` : ''}
+    ${drv ? `<div class="card mt"><div class="row-between"><div class="row"><span class="icon-btn" style="background:var(--shot-l);border:0;color:#3F5710">${ic('bike')}</span>
+      <div><div class="tiny muted">${t('order.driver')}</div><div style="font-weight:800">${esc(drv.name)}</div><div class="tiny muted">${esc(nm(drv, 'vehicle'))}</div></div></div>
+      <a class="btn ghost sm" href="tel:${esc(drv.phone)}">${ic('phone')} ${t('order.contact')}</a></div></div>` : ''}
+    <div class="card mt"><h3 style="margin-bottom:14px">${t('order.track')}</h3><div class="timeline">${tl}</div></div>
+    <div class="card"><div class="row-between" style="margin-bottom:8px"><h3>${t('order.items')}</h3>${statusPill(o.status)}</div>
+      <div class="stack" style="gap:6px">${items.map((i) => `<div class="kv"><span class="k">${i.qty} × ${esc(nm(i, 'name'))}</span><span class="v">${egp(i.line_total)}</span></div>`).join('')}</div>
+      <div class="hr"></div>
+      <div class="totals"><div class="r"><span>${t('cart.subtotal')}</span><span>${egp(o.subtotal)}</span></div>
+      <div class="r"><span>${t('cart.fee')}</span><span>${egp(o.delivery_fee)}</span></div>
+      ${o.discount ? `<div class="r"><span>${t('cart.discount')}</span><span>− ${egp(o.discount)}</span></div>` : ''}
+      <div class="r big"><span>${t('cart.total')}</span><span>${egp(o.total)}</span></div></div>
+      <div class="kv mt"><span class="k">${t('checkout.address')}</span><span class="v">${esc(nm(STATE.addresses.find((a) => a.id === o.address_id) || STATE.addresses[0], 'text'))}</span></div>
+      <div class="kv"><span class="k">${t('checkout.payment')}</span><span class="v">${t('pay.' + o.payment_method)}</span></div>
+      <div class="kv"><span class="k">${t('order.placedAt')}</span><span class="v">${dayOf(o.placed_at)} · ${timeOf(o.placed_at)}</span></div>
+    </div>
+    ${o.status === 'pending' ? `<button class="btn ghost block mt" data-act="cancel-order" data-id="${o.id}">${t('order.cancel')}</button>` : ''}
+    <a class="btn ghost block mt" href="#/orders">${t('orders.title')}</a>
+  </div>`;
+  return customerShell('orders', content, { hideBar: true });
+};
+
+VIEWS.orders = () => {
+  const list = [...STATE.orders].sort((a, b) => new Date(b.placed_at) - new Date(a.placed_at));
+  const content = `<div class="wrap page">
+    <div class="sec"><h2>${t('orders.title')}</h2><span class="tiny muted">${list.length}</span></div>
+    ${list.length ? `<div class="cards">${list.map((o) => {
+      const st = storeById(o.store_id);
+      return `<a class="store" href="#/order/${o.code}">${storeArt(st, 'art')}
+        <div class="body"><div class="name">${esc(nm(st, 'name'))}</div>
+        <div class="meta"><span class="num">${o.code}</span><span>${dayOf(o.placed_at)} · ${timeOf(o.placed_at)}</span></div>
+        <div class="meta" style="margin-top:4px">${statusPill(o.status)}<span style="font-weight:800;color:var(--ink)">${egp(o.total)}</span></div></div></a>`;
+    }).join('')}</div>` : `<div class="card">${emptyState('receipt', t('orders.empty'), t('orders.emptySub'))}<a class="btn block mt" href="#/">${t('nav.home')}</a></div>`}
+  </div>`;
+  return customerShell('orders', content);
+};
+
+VIEWS.account = () => {
+  const c = customer();
+  const content = `<div class="wrap page">
+    <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center">
+      <div style="width:56px;height:56px;border-radius:18px;background:var(--shot-l);display:grid;place-items:center;color:#3F5710">${ic('user')}</div>
+      <div><div style="font-weight:800;font-size:17px">${esc(nm(c, 'name'))}</div>
+      <div class="tiny muted num">${esc(c.phone)}</div><div class="tiny muted">${t('account.member')}</div></div>
+    </div>
+    <div class="card"><div class="row-between"><h3>${t('account.lang')}</h3>
+      <button class="btn ghost sm" data-act="lang">${LANG === 'ar' ? 'English' : 'العربية'}</button></div></div>
+    <div class="card"><h3 style="margin-bottom:10px">${t('account.addresses')}</h3>
+      <div class="stack">${STATE.addresses.map((a) => `<div class="radio on"><span style="color:var(--brand)">${ic('pin')}</span>
+        <div><div class="t">${esc(nm(a, 'label'))}</div><div class="s">${esc(nm(a, 'text'))}</div></div></div>`).join('')}</div></div>
+    <div class="card"><h3 style="margin-bottom:10px">${t('account.promos')}</h3>
+      <div class="stack">${STATE.promos.filter((p) => p.active).map((p) => `<div class="row-between"><div><div class="copybox"><span class="num">${esc(p.code)}</span></div>
+        <div class="tiny muted" style="margin-top:4px">${esc(nm(p, 'desc'))}</div></div>
+        <span class="tiny muted">${t('store.min')} ${egp(p.min_order)}</span></div>`).join('')}</div></div>
+    <div class="card"><h3>${t('account.views')}</h3><p class="tiny muted" style="margin:4px 0 10px">${t('account.viewsSub')}</p>
+      <div class="grid3">
+        <a class="cat-tile" href="#/merchant"><span class="ico">${ic('store')}</span><span>${t('nav.merchant')}</span></a>
+        <a class="cat-tile" href="#/driver"><span class="ico">${ic('bike')}</span><span>${t('nav.driver')}</span></a>
+        <a class="cat-tile" href="#/admin"><span class="ico">${ic('chart')}</span><span>${t('nav.admin')}</span></a>
+      </div></div>
+    <div class="card"><div class="row-between"><div><h3>${t('account.reset')}</h3><p class="tiny muted" style="margin-top:3px">${t('account.resetSub')}</p></div>
+      <button class="btn ghost sm" data-act="reset">${ic('refresh')}</button></div></div>
+    <p class="tiny muted center mt2">${t('common.demoNote')}</p>
+  </div>`;
+  return customerShell('account', content);
+};
+
+/* ---- merchant.js ---- */
+/* ================= merchant surface ================= */
+const MSTORE_KEY = 'talqat.mstore';
+const myStores = ['st-burger', 'st-mart', 'st-shawarma'];
+function mstoreId() {
+  const v = localStorage.getItem(MSTORE_KEY);
+  return myStores.includes(v) ? v : 'st-burger';
+}
+function orderCard(o, actions) {
+  const items = orderItems(o.id);
+  const addr = STATE.addresses.find((a) => a.id === o.address_id) || STATE.addresses[0];
+  return `<div class="card">
+    <div class="row-between">
+      <div><div style="font-weight:800" class="num">${o.code}</div><div class="tiny muted">${dayOf(o.placed_at)} · ${timeOf(o.placed_at)} · ${ago(o.placed_at)}</div></div>
+      <div class="row" style="gap:8px">${statusPill(o.status)}<span style="font-weight:800">${egp(o.total)}</span></div>
+    </div>
+    <div class="hr"></div>
+    <div class="stack" style="gap:5px">${items.map((i) => `<div class="kv"><span class="k">${i.qty} × ${esc(nm(i, 'name'))}</span><span class="v">${egp(i.line_total)}</span></div>`).join('')}</div>
+    <div class="kv"><span class="k">${ic('pin')} ${t('checkout.address')}</span><span class="v">${esc(nm(addr, 'text'))}</span></div>
+    <div class="kv"><span class="k">${t('checkout.payment')}</span><span class="v">${t('pay.' + o.payment_method)}</span></div>
+    ${actions ? `<div class="row mt" style="gap:8px">${actions}</div>` : ''}
+  </div>`;
+}
+
+VIEWS.merchant = (r) => {
+  const sid = mstoreId();
+  const st = storeById(sid);
+  const tab = r.query.tab || 'orders';
+  const all = STATE.orders.filter((o) => o.store_id === sid);
+  const pending = all.filter((o) => o.status === 'pending');
+  const active = all.filter((o) => o.status === 'accepted' || o.status === 'ready');
+  const done = all.filter((o) => ['delivered', 'rejected', 'cancelled'].includes(o.status));
+  const today = ordersToday().filter((o) => o.store_id === sid && o.status !== 'cancelled' && o.status !== 'rejected');
+  const revenue = today.reduce((s, o) => s + o.total, 0);
+
+  const picker = `<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px">
+    ${myStores.map((id) => { const s = storeById(id); return `<button class="chip ${id === sid ? 'on' : ''}" data-act="pick-mstore" data-id="${id}">${ic(s.art)} ${esc(nm(s, 'name'))}</button>`; }).join('')}
+  </div>`;
+
+  const kpis = `<div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi"><div class="l">${t('merchant.today')}</div><div class="v">${today.length}</div><div class="d">${t('common.today')}</div></div>
+    <div class="kpi"><div class="l">${t('merchant.revenue')}</div><div class="v">${egp(revenue)}</div><div class="d">${t('cart.total')}</div></div>
+    <div class="kpi"><div class="l">${t('merchant.pending')}</div><div class="v">${pending.length}</div><div class="d ${pending.length ? 'warn' : ''}">${pending.length ? '⏳' : '✓'}</div></div>
+  </div>`;
+
+  let body = '';
+  if (tab === 'orders') {
+    body = `${pending.length ? `<div class="sec"><h2>${t('merchant.incoming')}</h2><span class="tiny muted">${pending.length}</span></div>
+      <div class="stack">${pending.map((o) => orderCard(o, `
+        <button class="btn sm" data-act="accept-order" data-id="${o.id}">${ic('check')} ${t('merchant.accept')}</button>
+        <button class="btn ghost sm" data-act="reject-order" data-id="${o.id}">${t('merchant.reject')}</button>`)).join('')}</div>`
+      : `<div class="card">${emptyState('receipt', t('merchant.noNew'), t('merchant.noNewSub'))}</div>`}
+      <div class="sec"><h2>${t('merchant.active')}</h2><span class="tiny muted">${active.length}</span></div>
+      ${active.length ? `<div class="stack">${active.map((o) => orderCard(o, o.status === 'accepted'
+        ? `<button class="btn sm" data-act="ready-order" data-id="${o.id}">${ic('bag')} ${t('merchant.ready')}</button>`
+        : `<span class="pill ready">${t('status.ready')}</span>`)).join('')}</div>` : `<div class="card">${emptyState('bag', '—', '')}</div>`}
+      <div class="sec"><h2>${t('merchant.history')}</h2><span class="tiny muted">${done.length}</span></div>
+      <div class="stack">${done.slice(0, 6).map((o) => orderCard(o, '')).join('')}</div>`;
+  } else if (tab === 'menu') {
+    const items = STATE.products.filter((p) => p.store_id === sid);
+    body = `<div class="panel"><div class="panel-h"><h3>${t('merchant.menu')}</h3><span class="tiny muted">${items.length}</span></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('admin.products')}</th><th>${t('merchant.price')}</th><th>${t('merchant.available')}</th></tr></thead><tbody>
+      ${items.map((p) => `<tr><td><div style="font-weight:700">${esc(nm(p, 'name'))}</div><div class="tiny muted">${esc(nm(p, 'section'))}</div></td>
+        <td><div class="row" style="gap:6px"><input class="input num" style="width:92px;padding:7px 9px" type="number" value="${p.price}" data-act="price" data-id="${p.id}"><span class="tiny muted">${t('common.egp')}</span></div></td>
+        <td><button class="btn ${p.is_available ? '' : 'ghost'} xs" data-act="toggle-product" data-id="${p.id}">${p.is_available ? t('merchant.available') : t('merchant.paused')}</button></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else {
+    const items = STATE.mart_items;
+    const low = items.filter((m) => m.stock_qty <= m.low_stock_at);
+    body = `<div class="panel"><div class="panel-h"><div><h3>${t('merchant.stock')}</h3><p class="tiny muted">${low.length} ${LANG === 'ar' ? 'صنف محتاج تعبئة' : 'items need restock'}</p></div>${livePill()}</div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('admin.products')}</th><th>${t('merchant.stock')}</th><th>${t('mart.cat')}</th><th></th></tr></thead><tbody>
+      ${items.map((m) => {
+        const cls = m.stock_qty <= 0 ? 'out-row' : (m.stock_qty <= m.low_stock_at ? 'low-row' : '');
+        return `<tr class="${cls}"><td><div style="font-weight:700">${esc(nm(m, 'name'))}</div><div class="tiny muted">${esc(nm(m, 'unit'))}</div></td>
+        <td><div class="row" style="gap:6px"><span class="num" style="font-weight:800;min-width:32px">${m.stock_qty}</span>${stockBadge(m)}</div></td>
+        <td class="tiny muted">${esc(nm(martCatById(m.category_id), 'name'))}</td>
+        <td><button class="btn xs" data-act="restock" data-id="${m.id}">${t('admin.restock')}</button></td></tr>`;
+      }).join('')}
+      </tbody></table></div></div>`;
+  }
+
+  const tabs = tabsBar([['orders', t('merchant.incoming')], ['menu', t('merchant.menu')], ['stock', t('merchant.stock')]], tab);
+  return dashShell('merchant', `${t('merchant.title')} · ${esc(nm(st, 'name'))}`, t('merchant.sub'), picker + kpis + tabs, body);
+};
+
+/* ================= driver surface ================= */
+const DRIVER_KEY = 'talqat.driver';
+function meDriver() {
+  const id = localStorage.getItem(DRIVER_KEY) || 'dr-1';
+  return driverById(id) || STATE.drivers[0];
+}
+VIEWS.driver = () => {
+  const me = meDriver();
+  const online = me.status === 'online';
+  const jobs = STATE.orders.filter((o) => o.status === 'ready' && !o.driver_id);
+  const mine = STATE.orders.filter((o) => o.driver_id === me.id && o.status === 'picked');
+  const myDone = STATE.orders.filter((o) => o.driver_id === me.id && o.status === 'delivered');
+  const earnings = myDone.length * 15;
+  const cur = mine[0];
+  const card = (o, actions) => {
+    const st = storeById(o.store_id);
+    const addr = STATE.addresses.find((a) => a.id === o.address_id) || STATE.addresses[0];
+    return `<div class="card">
+      <div class="row-between"><div class="row" style="gap:10px">${storeArt(st, 'art')}
+        <div><div style="font-weight:800">${esc(nm(st, 'name'))}</div><div class="tiny muted num">${o.code} · ${egp(o.total)}</div></div></div>
+        ${statusPill(o.status)}</div>
+      <div class="hr"></div>
+      <div class="kv"><span class="k">${ic('pin')} ${t('driver.pickup')}</span><span class="v">${esc(nm(st, 'name'))} · ${esc(nm(st, 'area'))}</span></div>
+      <div class="kv"><span class="k">${ic('home')} ${t('driver.drop')}</span><span class="v">${esc(nm(addr, 'text'))}</span></div>
+      <div class="kv"><span class="k">${t('driver.fee')}</span><span class="v">${egp(15)}</span></div>
+      ${actions ? `<div class="mt">${actions}</div>` : ''}
+    </div>`;
+  };
+  const body = `
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi"><div class="l">${t('driver.earnings')}</div><div class="v">${egp(earnings)}</div><div class="d">${t('common.today')}</div></div>
+      <div class="kpi"><div class="l">${t('driver.completed')}</div><div class="v">${myDone.length}</div><div class="d">${t('common.orders')}</div></div>
+      <div class="kpi"><div class="l">${t('driver.jobs')}</div><div class="v">${jobs.length}</div><div class="d ${jobs.length ? '' : 'warn'}">${online ? t('driver.online') : t('driver.offline')}</div></div>
+    </div>
+    <div class="card mt row-between">
+      <div class="row" style="gap:10px"><span class="icon-btn" style="background:${online ? 'var(--shot-l)' : '#F1EEE7'};border:0;color:${online ? '#3F5710' : 'var(--muted)'}">${ic('bike')}</span>
+        <div><div style="font-weight:800">${esc(me.name)}</div><div class="tiny muted">${esc(nm(me, 'vehicle'))} · ${online ? t('driver.online') : t('driver.offline')}</div></div></div>
+      <button class="btn ${online ? 'ghost' : ''} sm" data-act="toggle-online">${online ? t('driver.goOffline') : t('driver.goOnline')}</button>
+    </div>
+    ${cur ? `<div class="sec"><h2>${t('driver.current')}</h2>${livePill()}</div>
+      ${card(cur, `<div class="row" style="gap:8px"><button class="btn sm" data-act="driver-delivered" data-id="${cur.id}">${ic('check')} ${t('driver.delivered')}</button>
+        <a class="btn ghost sm" href="tel:${esc(customer().phone)}">${ic('phone')}</a></div>`)}` : ''}
+    <div class="sec"><h2>${t('driver.jobs')}</h2><span class="tiny muted">${jobs.length}</span></div>
+    ${!online ? `<div class="banner-note warn">${ic('info')}<div>${t('driver.offlineNote')}</div></div>` : ''}
+    ${jobs.length ? `<div class="stack">${jobs.map((o) => card(o, `<button class="btn block sm" data-act="driver-accept" data-id="${o.id}" ${online ? '' : 'disabled'}>${ic('bike')} ${t('driver.accept')}</button>`)).join('')}</div>`
+      : `<div class="card">${emptyState('bike', t('driver.noJobs'), t('driver.noJobsSub'))}</div>`}
+    ${myDone.length ? `<div class="sec"><h2>${t('merchant.history')}</h2></div><div class="stack">${myDone.slice(0, 5).map((o) => card(o, '')).join('')}</div>` : ''}
+  `;
+  return dashShell('driver', t('driver.title'), t('driver.sub'), '', body);
+};
+
+/* ---- admin.js ---- */
+/* ================= admin surface ================= */
+const SQLUI = { status: 'idle', err: null, result: null, sql: 'SELECT * FROM v_order_summary ORDER BY placed_at DESC;', SQL: null };
+
+async function loadSqlEngine() {
+  if (SQLUI.status === 'ready' || SQLUI.status === 'loading') return;
+  SQLUI.status = 'loading';
+  try {
+    if (!window.initSqlJs) {
+      await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js';
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    SQLUI.SQL = await window.initSqlJs({ locateFile: (f) => 'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/' + f });
+    SQLUI.status = 'ready';
+  } catch (e) {
+    SQLUI.status = 'error'; SQLUI.err = String(e && e.message || e);
+  }
+  if (ROUTE.name === 'admin' && ROUTE.query.tab === 'db') render();
+}
+function freshDb() {
+  const db = new SQLUI.SQL.Database();
+  db.run(SCHEMA_SQL);
+  db.run(sqlDump(STATE));
+  return db;
+}
+function runQuery(sql) {
+  try {
+    const db = freshDb();
+    SQLUI.result = db.exec(sql);
+    SQLUI.err = null;
+    db.close();
+  } catch (e) {
+    SQLUI.err = String(e && e.message || e);
+    SQLUI.result = null;
+  }
+}
+function resultsHtml() {
+  if (SQLUI.err) return `<div class="banner-note warn">${ic('alert')}<div><b>${t('db.error')}</b><div class="mono" style="margin-top:4px">${esc(SQLUI.err)}</div></div></div>`;
+  if (!SQLUI.result) return '';
+  if (!SQLUI.result.length) return `<div class="banner-note">${ic('info')}<div>0 ${t('db.results')}</div></div>`;
+  const r = SQLUI.result[0];
+  const rows = r.values.map((v) => `<tr>${v.map((c) => `<td>${c === null ? '<span class="muted">NULL</span>' : esc(String(c))}</td>`).join('')}</tr>`).join('');
+  return `<div class="row-between" style="margin:10px 0 6px"><span class="tiny muted">${r.values.length} ${t('db.results')}</span><span class="tiny muted mono">${esc(r.columns.join(' · '))}</span></div>
+    <div class="sql-out"><table><thead><tr>${r.columns.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+const SAMPLES = [
+  ['كل الطلبات', 'SELECT * FROM v_order_summary ORDER BY placed_at DESC;'],
+  ['أكثر الأصناف مبيعًا', 'SELECT name_ar, qty_sold, revenue FROM v_item_sales LIMIT 10;'],
+  ['مخزون قرب يخلص', 'SELECT * FROM v_low_stock;'],
+  ['مبيعات المتاجر', 'SELECT * FROM v_store_sales ORDER BY revenue DESC;'],
+  ['طلبات النهاردة', "SELECT code, status, total, payment_method FROM orders WHERE date(placed_at) = date('now') ORDER BY placed_at DESC;"],
+  ['أعلى عميل', 'SELECT c.name_ar, COUNT(o.id) AS orders, SUM(o.total) AS spend FROM orders o JOIN customers c ON c.id = o.customer_id GROUP BY c.id;'],
+];
+
+VIEWS.admin = (r) => {
+  const tab = r.query.tab || 'orders';
+  const today = ordersToday();
+  const gmv = today.filter((o) => !['cancelled', 'rejected'].includes(o.status)).reduce((s, o) => s + o.total, 0);
+  const low = STATE.mart_items.filter((m) => m.stock_qty <= m.low_stock_at);
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="l">${t('admin.kpi.orders')}</div><div class="v"><bdi>${today.length}</bdi></div><div class="d">${t('common.today')}</div></div>
+    <div class="kpi"><div class="l">${t('admin.kpi.gmv')}</div><div class="v"><bdi>${egp(gmv)}</bdi></div><div class="d"><bdi>${today.length ? egp(Math.round(gmv / Math.max(1, today.length))) + ' / ' + t('common.order') : '—'}</bdi></div></div>
+    <div class="kpi"><div class="l">${t('admin.kpi.stores')}</div><div class="v"><bdi>${STATE.stores.filter((s) => s.is_open).length} / ${STATE.stores.length}</bdi></div><div class="d">${t('store.open')}</div></div>
+    <div class="kpi"><div class="l">${t('admin.kpi.drivers')}</div><div class="v"><bdi>${STATE.drivers.filter((d) => d.status === 'online').length} / ${STATE.drivers.length}</bdi></div><div class="d">${t('driver.online')}</div></div>
+    <div class="kpi"><div class="l">${t('admin.kpi.low')}</div><div class="v" style="color:${low.length ? 'var(--warn)' : 'var(--ink)'}"><bdi>${low.length}</bdi></div><div class="d warn"><bdi>${t('mart.soldout')} ${STATE.mart_items.filter((m) => m.stock_qty <= 0).length}</bdi></div></div>
+  </div>`;
+
+  let body = '';
+  if (tab === 'orders') {
+    const f = r.query.status || 'all';
+    const list = [...STATE.orders].filter((o) => f === 'all' || o.status === f).sort((a, b) => new Date(b.placed_at) - new Date(a.placed_at));
+    body = `<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      ${['all', ...FLOW, 'rejected', 'cancelled'].map((s) => `<a class="chip ${f === s ? 'on' : ''}" href="#/admin?tab=orders&status=${s}">${s === 'all' ? t('admin.all') : t('status.' + s)}</a>`).join('')}
+    </div>
+    <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th>${t('admin.code')}</th><th>${t('admin.store')}</th><th>${t('admin.customer')}</th><th>${t('admin.total')}</th><th>${t('admin.status')}</th><th>${t('admin.time')}</th></tr></thead><tbody>
+      ${list.map((o) => `<tr>
+        <td><a href="#/order/${o.code}" style="font-weight:800" class="num">${o.code}</a></td>
+        <td>${esc(nm(storeById(o.store_id), 'name'))}</td>
+        <td>${esc(nm(customer(), 'name'))}</td>
+        <td class="num">${egp(o.total)}</td>
+        <td><select class="input" style="padding:6px 8px;font-size:12px;min-width:130px" data-act="admin-status" data-id="${o.id}">
+          ${[...FLOW, 'rejected', 'cancelled'].map((s) => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${t('status.' + s)}</option>`).join('')}
+        </select></td>
+        <td class="tiny muted">${dayOf(o.placed_at)} ${timeOf(o.placed_at)}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  } else if (tab === 'stores') {
+    body = `<div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('admin.store')}</th><th>${t('mart.cat')}</th><th>${t('store.rating')}</th><th>${t('store.delivery')}</th><th>${t('store.min')}</th><th>${t('admin.status')}</th></tr></thead><tbody>
+      ${STATE.stores.map((s) => `<tr><td><div style="font-weight:700">${esc(nm(s, 'name'))}</div><div class="tiny muted">${esc(nm(s, 'area'))}</div></td>
+      <td class="tiny muted">${esc(nm(STATE.store_categories.find((c) => c.id === s.category) || {}, 'name'))}</td>
+      <td>★ ${s.rating}</td><td class="num">${egp(s.delivery_fee)}</td><td class="num">${egp(s.min_order)}</td>
+      <td><button class="btn ${s.is_open ? '' : 'ghost'} xs" data-act="toggle-store" data-id="${s.id}">${s.is_open ? t('admin.open') : t('admin.closed')}</button></td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  } else if (tab === 'products') {
+    const sid = r.query.store || 'st-mart';
+    const isM = sid === 'st-mart';
+    const rows = isM ? STATE.mart_items : STATE.products.filter((p) => p.store_id === sid);
+    body = `<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      ${STATE.stores.map((s) => `<a class="chip ${s.id === sid ? 'on' : ''}" href="#/admin?tab=products&store=${s.id}">${esc(nm(s, 'name'))}</a>`).join('')}</div>
+      <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('admin.products')}</th><th>${t('merchant.price')}</th><th>${isM ? t('merchant.stock') : t('merchant.available')}</th></tr></thead><tbody>
+      ${rows.map((p) => `<tr class="${isM && p.stock_qty <= 0 ? 'out-row' : ''}"><td><div style="font-weight:700">${esc(nm(p, 'name'))}</div><div class="tiny muted">${esc(nm(p, isM ? 'unit' : 'section'))}</div></td>
+        <td><div class="row" style="gap:6px"><input class="input num" style="width:88px;padding:6px 8px" type="number" value="${p.price}" data-act="${isM ? 'mart-price' : 'price'}" data-id="${p.id}"><span class="tiny muted">${t('common.egp')}</span></div></td>
+        <td>${isM ? `<div class="row" style="gap:6px"><span class="num" style="font-weight:800">${p.stock_qty}</span>${stockBadge(p)}<button class="btn xs" data-act="restock" data-id="${p.id}">${t('admin.restock')}</button></div>`
+        : `<button class="btn ${p.is_available ? '' : 'ghost'} xs" data-act="toggle-product" data-id="${p.id}">${p.is_available ? t('merchant.available') : t('merchant.paused')}</button>`}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  } else if (tab === 'drivers') {
+    body = `<div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('admin.drivers')}</th><th>${t('driver.phone') || 'Phone'}</th><th>${t('admin.status')}</th><th>${t('driver.completed')}</th></tr></thead><tbody>
+      ${STATE.drivers.map((d) => {
+        const done = STATE.orders.filter((o) => o.driver_id === d.id && o.status === 'delivered').length;
+        return `<tr><td><div style="font-weight:700">${esc(d.name)}</div><div class="tiny muted">${esc(nm(d, 'vehicle'))}</div></td>
+        <td class="num tiny muted">${esc(d.phone)}</td>
+        <td><button class="btn ${d.status === 'online' ? '' : 'ghost'} xs" data-act="toggle-driver" data-id="${d.id}">${d.status === 'online' ? t('driver.online') : t('driver.offline')}</button></td>
+        <td class="num">${done}</td></tr>`;
+      }).join('')}
+    </tbody></table></div></div>`;
+  } else if (tab === 'stock') {
+    const onlyLow = r.query.low === '1';
+    const list = [...STATE.mart_items].filter((m) => !onlyLow || m.stock_qty <= m.low_stock_at).sort((a, b) => a.stock_qty - b.stock_qty);
+    body = `<div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <a class="chip ${onlyLow ? '' : 'on'}" href="#/admin?tab=stock">${t('admin.all')}</a>
+      <a class="chip ${onlyLow ? 'on' : ''}" href="#/admin?tab=stock&low=1">${t('admin.lowOnly')}</a>
+      <span class="tiny muted" style="margin-inline-start:auto">${livePill()}</span></div>
+      <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('admin.stock')}</th><th>${t('mart.cat')}</th><th>${t('merchant.price')}</th><th>${t('merchant.stock')}</th><th></th></tr></thead><tbody>
+      ${list.map((m) => {
+        const cls = m.stock_qty <= 0 ? 'out-row' : (m.stock_qty <= m.low_stock_at ? 'low-row' : '');
+        return `<tr class="${cls}"><td><div style="font-weight:700">${esc(nm(m, 'name'))}</div><div class="tiny muted">${esc(nm(m, 'unit'))}</div></td>
+        <td class="tiny muted">${esc(nm(martCatById(m.category_id), 'name'))}</td>
+        <td class="num">${egp(m.price)}</td><td><div class="row" style="gap:6px"><span class="num" style="font-weight:800">${m.stock_qty}</span>${stockBadge(m)}</div></td>
+        <td><button class="btn xs" data-act="restock" data-id="${m.id}">${t('admin.restock')}</button></td></tr>`;
+      }).join('')}
+    </tbody></table></div></div>`;
+  } else {
+    if (SQLUI.status === 'idle') { loadSqlEngine(); }
+    const counts = tableCounts(STATE);
+    const engineNote = SQLUI.status === 'ready'
+      ? `<span class="pill live"><i class="dot"></i>SQLite</span>`
+      : (SQLUI.status === 'error' ? `<span class="pill rejected">${t('db.offline')}</span>` : `<span class="pill pending">${t('db.loading')}</span>`);
+    body = `<div class="grid2" style="align-items:start">
+      <div class="panel"><div class="panel-h"><h3>${t('db.tables')}</h3>${engineNote}</div>
+        <div class="panel-b"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px">
+          ${counts.map(([n, c]) => `<div class="row-between tiny"><span class="mono">${n}</span><b class="num">${c}</b></div>`).join('')}
+        </div>
+        <div class="tiny muted mt">${t('db.hint')}</div></div></div>
+      <div class="panel"><div class="panel-h"><h3>${t('db.schema')}</h3>
+        <button class="btn ghost xs" data-act="download-db">${ic('download')} ${t('db.download')}</button></div>
+        <div class="panel-b"><pre class="code">${esc(SCHEMA_SQL.slice(0, 1400))}…</pre></div></div>
+    </div>
+    <div class="panel mt"><div class="panel-h"><h3>${t('db.title')}</h3><span class="tiny muted">${t('db.sub')}</span></div>
+      <div class="panel-b">
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          ${SAMPLES.map(([label, sql], i) => `<button class="qbtn" data-act="sample-sql" data-i="${i}">${esc(label)}</button>`).join('')}
+        </div>
+        <textarea class="input mono" id="sql-input" style="min-height:96px;direction:ltr;text-align:left">${esc(SQLUI.sql)}</textarea>
+        <div class="row mt" style="gap:8px"><button class="btn sm" data-act="run-sql" ${SQLUI.status === 'ready' ? '' : 'disabled'}>${ic('play')} ${t('db.run')}</button>
+          <span class="tiny muted">${SQLUI.status === 'ready' ? '' : t('db.loading')}</span></div>
+        <div id="sql-results">${resultsHtml()}</div>
+      </div></div>`;
+  }
+
+  const tabs = tabsBar([
+    ['orders', t('admin.orders')], ['stores', t('admin.stores')], ['products', t('admin.products')],
+    ['drivers', t('admin.drivers')], ['stock', t('admin.stock')], ['db', t('admin.db')],
+  ], tab);
+  return dashShell('admin', t('admin.title'), t('admin.sub'), tabs, kpis + `<div class="mt"></div>` + body);
+};
+
+/* ---- boot.js ---- */
+/* ================= events & boot ================= */
+function orderOf(el) { return orderById(el.dataset.id); }
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  if (['search', 'sql-input', 'price', 'mart-price', 'admin-status'].includes(act)) return;
+
+  if (act === 'lang') {
+    LANG = LANG === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem(LANG_KEY, LANG); } catch (err) {}
+    render();
+    return;
+  }
+  if (act === 'add') { addToCart(el.dataset.store, el.dataset.kind, el.dataset.id); return; }
+  if (act === 'qty') { setQty(el.dataset.key, Number(el.dataset.d)); return; }
+  if (act === 'clear-cart') { if (confirm(t('cart.clear') + '؟')) clearCart(); return; }
+  if (act === 'pick') {
+    const group = el.dataset.group;
+    document.querySelectorAll(`[data-act="pick"][data-group="${group}"]`).forEach((n) => n.classList.remove('on'));
+    el.classList.add('on');
+    const input = el.querySelector('input'); if (input) input.checked = true;
+    return;
+  }
+  if (act === 'place-order') {
+    const addr = document.querySelector('[data-act="pick"][data-group="addr"].on');
+    const pay = document.querySelector('[data-act="pick"][data-group="pay"].on');
+    const note = document.getElementById('order-note');
+    const o = placeOrder({ addressId: addr ? addr.dataset.id : 'ad-1', payment: pay ? pay.dataset.id : 'cash', note: note ? note.value.trim() : '' });
+    if (o) { toast(t('order.placed'), 'ok'); go('#/order/' + o.code); }
+    return;
+  }
+  if (act === 'cancel-order') {
+    if (confirm(t('order.cancel') + '؟')) { setOrderStatus(orderOf(el), 'cancelled'); toast(t('order.cancelled'), 'ok'); }
+    return;
+  }
+  if (act === 'accept-order') { setOrderStatus(orderOf(el), 'accepted'); toast(t('merchant.accepted'), 'ok'); return; }
+  if (act === 'reject-order') { if (confirm(t('merchant.reject') + '؟')) { setOrderStatus(orderOf(el), 'rejected'); toast(t('merchant.rejected'), 'ok'); } return; }
+  if (act === 'ready-order') { setOrderStatus(orderOf(el), 'ready'); toast(t('merchant.readyDone'), 'ok'); return; }
+  if (act === 'pick-mstore') { localStorage.setItem(MSTORE_KEY, el.dataset.id); go('#/merchant'); render(); return; }
+  if (act === 'toggle-product') {
+    const p = productById(el.dataset.id); p.is_available = p.is_available ? 0 : 1; saveState(); render(); return;
+  }
+  if (act === 'restock') {
+    adjustStock(el.dataset.id, 10, 'restock', null); saveState(); render(); toast(t('mart.restocked'), 'ok'); return;
+  }
+  if (act === 'toggle-online') {
+    const me = meDriver(); me.status = me.status === 'online' ? 'offline' : 'online'; saveState(); render(); return;
+  }
+  if (act === 'toggle-driver') {
+    const d = driverById(el.dataset.id); d.status = d.status === 'online' ? 'offline' : 'online'; saveState(); render(); return;
+  }
+  if (act === 'driver-accept') {
+    const o = orderOf(el); const me = meDriver();
+    o.driver_id = me.id; setOrderStatus(o, 'picked'); toast(t('driver.jobAccepted'), 'ok'); return;
+  }
+  if (act === 'driver-delivered') { setOrderStatus(orderOf(el), 'delivered'); toast(t('driver.delivered'), 'ok'); return; }
+  if (act === 'toggle-store') {
+    const s = storeById(el.dataset.id); s.is_open = s.is_open ? 0 : 1; saveState(); render(); return;
+  }
+  if (act === 'tab') {
+    const q = { ...ROUTE.query, tab: el.dataset.tab };
+    const qs = Object.entries(q).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+    go(`#/${ROUTE.name}?${qs}`);
+    return;
+  }
+  if (act === 'reset') { if (confirm(t('account.reset') + '؟')) resetDemo(); return; }
+  if (act === 'sample-sql') {
+    SQLUI.sql = SAMPLES[Number(el.dataset.i)][1];
+    const ta = document.getElementById('sql-input'); if (ta) ta.value = SQLUI.sql;
+    runQuery(SQLUI.sql);
+    document.getElementById('sql-results').innerHTML = resultsHtml();
+    return;
+  }
+  if (act === 'run-sql') {
+    const ta = document.getElementById('sql-input');
+    SQLUI.sql = ta ? ta.value : SQLUI.sql;
+    runQuery(SQLUI.sql);
+    document.getElementById('sql-results').innerHTML = resultsHtml();
+    return;
+  }
+  if (act === 'download-db') {
+    try {
+      const db = freshDb();
+      const bytes = db.export(); db.close();
+      const blob = new Blob([bytes], { type: 'application/x-sqlite3' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'talqat.sqlite';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('talqat.sqlite', 'ok');
+    } catch (err) { toast(String(err && err.message || err), 'err'); }
+    return;
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === 'admin-status') { setOrderStatus(orderById(el.dataset.id), el.value); toast(t('admin.statusChanged'), 'ok'); return; }
+  if (act === 'price' || act === 'mart-price') {
+    const item = act === 'price' ? productById(el.dataset.id) : martItemById(el.dataset.id);
+    const v = Math.max(0, Math.round(Number(el.value) || 0));
+    if (item) { item.price = v; saveState(); toast(t('merchant.priceSaved'), 'ok'); }
+    return;
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.dataset.act === 'sql-input') { SQLUI.sql = el.value; return; }
+  if (el.dataset.act !== 'search') return;
+  const q = el.value.trim().toLowerCase();
+  const list = document.getElementById('prod-list') || document.getElementById('store-list');
+  if (!list) return;
+  let shown = 0;
+  [...list.children].forEach((card) => {
+    const hay = (card.dataset.name || card.textContent || '').toLowerCase();
+    const ok = !q || hay.includes(q);
+    card.classList.toggle('hide', !ok);
+    if (ok) shown++;
+  });
+  const count = document.getElementById('res-count');
+  if (count) count.textContent = `${shown} ${t('mart.results')}`;
+  const none = document.getElementById('no-res');
+  if (none) none.classList.toggle('hide', shown > 0);
+});
+
+/* ---------- boot ---------- */
+STATE = loadState();
+saveState();
+if (!location.hash) location.replace('#/');
+render();
+
+</script>
+</body>
+</html>
