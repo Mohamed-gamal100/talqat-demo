@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B0D0C">
+<meta name="theme-color" content="#FF6A00">
 <title>طلقات · Talqat — demo</title>
 <meta name="description" content="طلقات — ديمو تطبيق توصيل: عميل، متجر، مندوب، إدارة، وقسم إنستوك للبقالة بمخزون مباشر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Talqat demo — design system ===== */
 :root{
-  --ink:#0B0D0C; --ink2:#1B211D; --brand:#0E5B41; --brand-d:#0A4231; --brand-l:#E9F2EC;
-  --shot:#C7F53F; --shot-d:#B4E22A; --shot-l:#F3FBDD;
-  --amber:#F0A93C; --amber-l:#FCF0DA; --coral:#E4572E; --coral-l:#FBE9E3;
-  --bg:#F8F6EF; --card:#FFFFFF; --line:#E7E2D5; --muted:#6B756E; --muted2:#98A19A;
+  --ink:#231F20; --ink2:#3B3536; --brand:#FF6A00; --brand-d:#E05A00; --brand-l:#FFF1E6;
+  --shot:#FF6A00; --shot-d:#E85D00; --shot-l:#FFF1E6;
+  --amber:#FFB020; --amber-l:#FFF5E3; --coral:#E4572E; --coral-l:#FDECE7;
+  --bg:#F7F7F8; --card:#FFFFFF; --line:#EBEBEE; --muted:#7B7B82; --muted2:#A6A6AD;
   --ok:#1F9D6B; --danger:#D5453C; --warn:#B8860B; --info:#2F6FED;
   --r-lg:24px; --r-md:18px; --r-sm:12px;
   --sh-1:0 1px 2px rgba(11,31,25,.05), 0 8px 24px rgba(11,31,25,.06);
@@ -26,11 +26,11 @@
 html,body{margin:0;padding:0}
 body{overflow-x:hidden}
 body{
-  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.55;
   font-size:15px; -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700;letter-spacing:-.2px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input,select,textarea{font:inherit;color:inherit}
@@ -43,14 +43,14 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 
 /* ===== demo role bar ===== */
 .demo-bar{
-  position:sticky;top:0;z-index:60;background:#0B1F19;color:#EAF3EE;
+  position:sticky;top:0;z-index:60;background:#231F20;color:#EDEDEF;
   display:flex;align-items:center;gap:6px;padding:7px 10px;overflow-x:auto;scrollbar-width:none;
 }
 .demo-bar::-webkit-scrollbar{display:none}
-.demo-bar .tag{font-size:11px;font-weight:700;color:#8FB8A8;white-space:nowrap;margin-inline-end:4px;letter-spacing:.04em}
-.demo-bar a{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;color:#CFE3DA;white-space:nowrap;transition:.18s}
+.demo-bar .tag{font-size:11px;font-weight:700;color:#A9A9B0;white-space:nowrap;margin-inline-end:4px;letter-spacing:.04em}
+.demo-bar a{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;color:#D6D6DA;white-space:nowrap;transition:.18s}
 .demo-bar a:hover{background:#ffffff14;color:#fff}
-.demo-bar a.on{background:var(--shot);color:#0B0D0C}
+.demo-bar a.on{background:var(--brand);color:#fff}
 .demo-bar .spacer{flex:1}
 
 /* ===== shell ===== */
@@ -64,7 +64,7 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 .topbar.stuck{border-bottom-color:var(--line)}
 .topbar-in{max-width:var(--max);margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
-.brand .mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,#1D2A23,#0B0D0C);display:grid;place-items:center;box-shadow:0 6px 16px rgba(11,13,12,.22)}
+.brand .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#FF8A33,#F25400);display:grid;place-items:center;box-shadow:0 6px 16px rgba(242,84,0,.28)}
 .brand .mark svg{width:20px;height:20px}
 .brand b{font-weight:800}
 .loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-weight:600;margin-top:-1px;white-space:nowrap;max-width:168px;overflow:hidden;text-overflow:ellipsis}
@@ -86,21 +86,21 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 /* ===== hero ===== */
 .hero{
   margin-top:12px;border-radius:26px;padding:20px;position:relative;overflow:hidden;color:#fff;
-  background:linear-gradient(118deg,#15261E 0%,#0B0D0C 58%,#0A2A1E 100%);
-  box-shadow:0 18px 38px rgba(11,13,12,.30);
+  background:linear-gradient(118deg,#FF8A2B 0%,#F25400 62%,#E64A00 100%);
+  box-shadow:0 16px 34px rgba(242,84,0,.28);
 }
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.22}
-.hero:before{width:210px;height:210px;background:radial-gradient(circle,#C7F53F,transparent 70%);top:-80px;inset-inline-end:-50px;opacity:.30}
-.hero:after{width:150px;height:150px;background:radial-gradient(circle,#12A176,transparent 70%);bottom:-70px;inset-inline-start:-30px;opacity:.35}
+.hero:before{width:210px;height:210px;background:radial-gradient(circle,#FFD9B8,transparent 70%);top:-80px;inset-inline-end:-50px;opacity:.45}
+.hero:after{width:150px;height:150px;background:radial-gradient(circle,#FFB27A,transparent 70%);bottom:-70px;inset-inline-start:-30px;opacity:.45}
 .hero h2{font-size:24px;position:relative;z-index:1;letter-spacing:-.4px;max-width:80%}
-.hero p{font-size:12.5px;color:#C9D6CE;margin-top:5px;position:relative;z-index:1;max-width:68%;line-height:1.5}
-.hero .code{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#C7F53F1f;border:1px dashed #C7F53F88;color:#E4FFA6;border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;position:relative;z-index:1}
+.hero p{font-size:12.5px;color:#FFE9DA;margin-top:5px;position:relative;z-index:1;max-width:68%;line-height:1.5}
+.hero .code{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#ffffff26;border:1px dashed #ffffffaa;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;position:relative;z-index:1}
 .hero .glyph svg{display:block}
 .hero .glyph{position:absolute;inset-inline-end:6px;bottom:2px;width:96px;height:96px;opacity:.75;z-index:0}
 
 /* ===== search ===== */
 .search{margin-top:14px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;height:50px;box-shadow:var(--sh-1);transition:.15s}
-.search:focus-within{border-color:#BFC9BC;box-shadow:0 0 0 4px rgba(199,245,63,.22)}
+.search:focus-within{border-color:#BFC9BC;box-shadow:0 0 0 4px rgba(255,106,0,.14)}
 .search svg{width:18px;height:18px;stroke:var(--muted);flex:none}
 .search input{flex:1;border:0;outline:none;background:none;height:100%;font-size:14.5px}
 .search input::placeholder{color:var(--muted2)}
@@ -110,15 +110,15 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:7px;transition:.15s}
 .chip svg{width:16px;height:16px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .chip:hover{box-shadow:var(--sh-1)}
 
 /* ===== mart promo strip ===== */
-.mart-strip{display:block;margin-top:6px;border-radius:22px;padding:16px;background:linear-gradient(120deg,#F1F8DC,#E4F3C4);border:1px solid #D6E9B0;position:relative;overflow:hidden}
-.mart-strip h3{font-size:17px;color:#20330A}
-.mart-strip p{font-size:12.5px;color:#4C5F2A;margin-top:3px}
+.mart-strip{display:block;margin-top:6px;border-radius:22px;padding:16px;background:linear-gradient(120deg,#FFF4E8,#FFE7D2);border:1px solid #FFDDC2;position:relative;overflow:hidden}
+.mart-strip h3{font-size:17px;color:#7A3200}
+.mart-strip p{font-size:12.5px;color:#8A5A34;margin-top:3px}
 .mart-strip .mini{display:flex;gap:8px;margin-top:12px}
-.mart-strip .mini span{background:#ffffffcc;border-radius:12px;padding:6px 10px;font-size:11.5px;font-weight:700;color:#3E5220;display:flex;align-items:center;gap:5px}
+.mart-strip .mini span{background:#ffffff;border-radius:12px;padding:6px 10px;font-size:11.5px;font-weight:700;color:#7A3200;display:flex;align-items:center;gap:5px}
 .mart-strip .glyph{position:absolute;inset-inline-end:-6px;bottom:-6px;width:92px;height:92px;opacity:.85}
 
 /* ===== store cards ===== */
@@ -159,15 +159,15 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 .prod .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
 .prod .price{font-weight:800;font-size:14.5px}
 .stock{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;display:inline-flex;align-items:center;gap:4px}
-.stock.ok{background:var(--shot-l);color:#4E6B12}
+.stock.ok{background:#EAF7EE;color:#1E7B45}
 .stock.low{background:var(--amber-l);color:var(--warn)}
 .stock.no{background:#F4F1EC;color:#9A8F80}
-.add{width:32px;height:32px;border-radius:11px;background:var(--shot);color:var(--ink);display:grid;place-items:center;font-size:19px;font-weight:700;flex:none;transition:.15s}
+.add{width:32px;height:32px;border-radius:11px;background:var(--shot);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700;flex:none;transition:.15s}
 .add:hover{background:var(--shot-d)}
 .add:disabled{background:#E7E2D8;color:#B4AA9A;cursor:not-allowed}
 .stepper{display:flex;align-items:center;gap:6px;background:var(--shot-l);border-radius:11px;padding:2px}
-.stepper button{width:28px;height:28px;border-radius:9px;background:#fff;color:#3F5710;font-weight:800;font-size:16px;display:grid;place-items:center}
-.stepper span{min-width:16px;text-align:center;font-weight:800;font-size:13px;color:#3F5710}
+.stepper button{width:28px;height:28px;border-radius:9px;background:#fff;color:var(--brand-d);font-weight:800;font-size:16px;display:grid;place-items:center}
+.stepper span{min-width:16px;text-align:center;font-weight:800;font-size:13px;color:var(--brand-d)}
 
 /* ===== menu list (store page) ===== */
 .menu-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;align-items:center}
@@ -196,14 +196,14 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 .cart-bar .in{background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 28px rgba(11,31,25,.32)}
 .cart-bar .l{font-size:12px;color:#B9D3C7}
 .cart-bar .tot{font-weight:800;font-size:15px}
-.cart-bar button{background:var(--shot);color:var(--ink);border-radius:12px;padding:9px 16px;font-weight:800;font-size:13.5px}
+.cart-bar button{background:var(--shot);color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:13.5px}
 
 /* ===== bottom nav ===== */
 .nav{position:fixed;bottom:0;inset-inline:0;max-width:var(--max);margin:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:45}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted2);padding:4px 14px;border-radius:12px;position:relative}
 .nav a svg{width:22px;height:22px;stroke:var(--muted2)}
-.nav a.on{color:var(--ink)}
-.nav a.on svg{stroke:var(--ink)}
+.nav a.on{color:var(--brand)}
+.nav a.on svg{stroke:var(--brand)}
 .nav a.on:after{content:"";position:absolute;bottom:-4px;width:18px;height:3px;border-radius:3px;background:var(--shot)}
 .nav .badge{top:0;inset-inline-start:auto;inset-inline-end:6px}
 
@@ -220,7 +220,7 @@ svg{display:inline-block;vertical-align:middle;flex:none}
 .mt{margin-top:12px}.mt2{margin-top:20px}
 
 /* ===== buttons ===== */
-.btn{background:var(--shot);color:var(--ink);border-radius:14px;padding:12px 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s;white-space:nowrap}
+.btn{background:var(--shot);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s;white-space:nowrap}
 .btn svg,.pill svg,.chip svg,.link svg,.qbtn svg{width:15px;height:15px}
 .btn:hover{background:var(--shot-d)}
 .btn.block{width:100%}
@@ -288,13 +288,13 @@ textarea.input{resize:vertical;min-height:70px}
 .tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin:16px 0;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;flex:none}
-.tabs button.on{background:var(--ink);color:#fff}
+.tabs button.on{background:var(--brand);color:#fff}
 .tabs button:hover:not(.on){background:#F7F3EC}
 
 /* ===== tables ===== */
 .tbl-wrap{overflow-x:auto}
 table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
-table.tbl th{text-align:start;font-size:11px;font-weight:800;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#FCFAF6;white-space:nowrap}
+table.tbl th{text-align:start;font-size:11px;font-weight:700;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#FAFAFB;white-space:nowrap}
 table.tbl td{padding:11px 12px;border-bottom:1px solid #F6F1E8;vertical-align:middle}
 table.tbl tr:last-child td{border-bottom:0}
 table.tbl tr:hover td{background:#FDFBF7}
@@ -328,7 +328,7 @@ table.tbl .num{font-variant-numeric:tabular-nums}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0}
 .kv .k{color:var(--muted)}
 .kv .v{font-weight:700}
-.banner-note{background:var(--brand-l);border:1px solid #CFE0D6;border-radius:14px;padding:11px 13px;font-size:12px;color:#0A4231;font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.banner-note{background:var(--brand-l);border:1px solid #FFD9BC;border-radius:14px;padding:11px 13px;font-size:12px;color:#8A3E00;font-weight:600;display:flex;gap:8px;align-items:flex-start}
 .banner-note.warn{background:var(--amber-l);border-color:#F3DFBA;color:#8A5F13}
 .banner-note svg{width:16px;height:16px;flex:none;margin-top:1px}
 .copybox{display:flex;align-items:center;gap:8px;background:#FCFAF6;border:1px dashed var(--line);border-radius:11px;padding:7px 10px;font-size:12px;font-weight:700}
@@ -674,6 +674,7 @@ const ICONS = {
   toast:'<path d="M6 10.5c0-2.8 2-5 6-5s6 2.2 6 5V19H6v-8.5Z"/><path d="M9 13.5c1.8 1 4.2 1 6 0"/>',
   detergent:'<path d="M6 4.5h12v15H6z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>',
   diaper:'<path d="M4.5 9h15v5.5c0 3-3.4 5-7.5 5s-7.5-2-7.5-5V9Z"/><path d="M8.5 9c0 3 1.5 5 3.5 5s3.5-2 3.5-5"/>',
+  streak:'<path d="M7.6 17.4c1.3-4.2 3.8-7.5 7.6-9.7l2.2 2.2c-2.2 3.8-5.5 6.3-9.7 7.6l-.1-.1Z" fill="currentColor" stroke="none"/><circle cx="17.9" cy="6.2" r="1.35" fill="currentColor" stroke="none"/><path d="M5.6 19 4.5 20.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
   grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
 };
 
@@ -684,7 +685,7 @@ function ic(name, extra = '') {
 function artIc(name, size = 44) {
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.box}</svg>`;
 }
-const LOGO = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 17.9c1.5-4.7 4.3-8.4 8.6-10.9l2.5 2.5c-2.5 4.3-6.2 7.1-10.9 8.6l-.2-.2Z" fill="#C7F53F"/><circle cx="17.7" cy="6.3" r="1.5" fill="#C7F53F"/><path d="M4.4 19.6 3.1 20.9" stroke="#C7F53F" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const LOGO = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 17.9c1.5-4.7 4.3-8.4 8.6-10.9l2.5 2.5c-2.5 4.3-6.2 7.1-10.9 8.6l-.2-.2Z" fill="#fff"/><circle cx="17.7" cy="6.3" r="1.5" fill="#fff"/><path d="M4.4 19.6 3.1 20.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const STREAK = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.6 17.4c1.3-4.2 3.8-7.5 7.6-9.7l2.2 2.2c-2.2 3.8-5.5 6.3-9.7 7.6l-.1-.1Z" fill="currentColor"/><circle cx="17.9" cy="6.2" r="1.35" fill="currentColor"/><path d="M5.6 19 4.5 20.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
 /* ---- i18n.js ---- */
@@ -1280,7 +1281,7 @@ function dashShell(active, title, sub, tabs, content) {
   return `<div class="wrap wide page">
     <div class="dash-head">
       <div>
-        <div class="row" style="gap:9px"><span class="mark" style="width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,#1D2A23,#0B0D0C);display:grid;place-items:center">${LOGO}</span>
+        <div class="row" style="gap:9px"><span class="mark" style="width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,#FF8A33,#F25400);display:grid;place-items:center">${LOGO}</span>
         <h1>${esc(title)}</h1></div>
         <p>${esc(sub)}</p>
       </div>
@@ -1357,7 +1358,7 @@ function martStrip() {
     <h3>${ic('basket')} ${t('mart.title')}</h3>
     <p>${t('mart.sub')}</p>
     <div class="mini"><span>${ic('clock')} ${t('mart.fast')}</span><span>${ic('spark')} ${t('mart.fresh')}</span></div>
-    <span class="glyph" style="color:#3E5220">${artIc('basket', 92)}</span>
+    <span class="glyph" style="color:#B4530A">${artIc('basket', 92)}</span>
   </a>`;
 }
 
@@ -1373,7 +1374,7 @@ VIEWS.home = (r) => {
       <h2>${t('hero.title')}</h2>
       <p>${t('hero.sub')}</p>
       <div class="code">${t('hero.use')} <b class="num">TALQAT50</b></div>
-      <span class="glyph" style="color:#C7F53F;opacity:.9">${artIc('spark', 104)}</span>
+      <span class="glyph" style="color:#FFD9B8;opacity:.5">${artIc('streak', 104)}</span>
     </div>
     <div class="search">${ic('search')}<input id="q" data-act="search" placeholder="${t('search.ph')}" autocomplete="off"></div>
     <div class="chips">${chips}</div>
@@ -1432,17 +1433,17 @@ VIEWS.mart = (r) => {
     return `<a class="cat-tile" href="#/mart?cat=${c.id}"><span class="ico">${ic(c.icon)}</span><span>${esc(nm(c, 'name'))}</span><span class="tiny muted">${n}</span></a>`;
   }).join('');
   const content = `<div class="wrap page">
-    <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#0F2A20,#0B0D0C);color:#fff;border:0">
+    <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#FF8A2B,#F25400);color:#fff;border:0">
       <div class="row-between">
         <div>
           <div class="row" style="gap:8px"><h2 style="font-size:21px">${t('mart.title')}</h2>${livePill()}</div>
-          <p class="tiny" style="color:#B9C8BF;margin-top:4px">${t('mart.sub')}</p>
+          <p class="tiny" style="color:#FFE9DA;margin-top:4px">${t('mart.sub')}</p>
         </div>
-        <span style="color:#C7F53F">${artIc('basket', 62)}</span>
+        <span style="color:#fff">${artIc('basket', 62)}</span>
       </div>
       <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
-        <span class="pill" style="background:#ffffff1a;color:#DCEBE2">${ic('clock')} ${t('mart.fast')}</span>
-        <span class="pill" style="background:#C7F53F1f;color:#E4FFA6">${inStock} ${LANG === 'ar' ? 'صنف متوفر' : 'items in stock'}</span>
+        <span class="pill" style="background:#ffffff2e;color:#fff">${ic('clock')} ${t('mart.fast')}</span>
+        <span class="pill" style="background:#ffffff2e;color:#fff">${inStock} ${LANG === 'ar' ? 'صنف متوفر' : 'items in stock'}</span>
       </div>
     </div>
     <div class="search">${ic('search')}<input id="q" data-act="search" placeholder="${t('search.mart.ph')}" autocomplete="off"></div>
@@ -1580,19 +1581,19 @@ VIEWS.order = (r) => {
       <div class="t">${label}</div><div class="s">${at ? timeOf(at) : (now ? ago(o.placed_at) : '—')}</div></div>`;
   }).join('');
   const content = `<div class="wrap page">
-    <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#0F2A20,#0B0D0C);color:#fff;border:0">
+    <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#FF8A2B,#F25400);color:#fff;border:0">
       <div class="row-between"><div>
-        <div class="tiny" style="color:#B9C8BF">${t('order.code')}</div>
+        <div class="tiny" style="color:#FFE9DA">${t('order.code')}</div>
         <div style="font-weight:800;font-size:20px" class="num">${o.code}</div>
       </div><div>${dead ? statusPill(o.status) : livePill()}</div></div>
       <div class="row-between mt">
-        <div><div class="tiny" style="color:#B9C8BF">${t('order.eta')}</div><div style="font-weight:800;font-size:17px">${st.prep_minutes + 10} ${t('common.min')}</div></div>
-        <div><div class="tiny" style="color:#B9C8BF">${t('cart.total')}</div><div style="font-weight:800;font-size:17px">${egp(o.total)}</div></div>
-        <div style="color:#C7F53F">${artIc(st.art, 54)}</div>
+        <div><div class="tiny" style="color:#FFE9DA">${t('order.eta')}</div><div style="font-weight:800;font-size:17px">${st.prep_minutes + 10} ${t('common.min')}</div></div>
+        <div><div class="tiny" style="color:#FFE9DA">${t('cart.total')}</div><div style="font-weight:800;font-size:17px">${egp(o.total)}</div></div>
+        <div style="color:#fff">${artIc(st.art, 54)}</div>
       </div>
     </div>
     ${dead ? `<div class="banner-note warn mt">${ic('alert')}<div>${statusPill(o.status)}</div></div>` : ''}
-    ${drv ? `<div class="card mt"><div class="row-between"><div class="row"><span class="icon-btn" style="background:var(--shot-l);border:0;color:#3F5710">${ic('bike')}</span>
+    ${drv ? `<div class="card mt"><div class="row-between"><div class="row"><span class="icon-btn" style="background:var(--brand-l);border:0;color:var(--brand-d)">${ic('bike')}</span>
       <div><div class="tiny muted">${t('order.driver')}</div><div style="font-weight:800">${esc(drv.name)}</div><div class="tiny muted">${esc(nm(drv, 'vehicle'))}</div></div></div>
       <a class="btn ghost sm" href="tel:${esc(drv.phone)}">${ic('phone')} ${t('order.contact')}</a></div></div>` : ''}
     <div class="card mt"><h3 style="margin-bottom:14px">${t('order.track')}</h3><div class="timeline">${tl}</div></div>
@@ -1632,7 +1633,7 @@ VIEWS.account = () => {
   const c = customer();
   const content = `<div class="wrap page">
     <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center">
-      <div style="width:56px;height:56px;border-radius:18px;background:var(--shot-l);display:grid;place-items:center;color:#3F5710">${ic('user')}</div>
+      <div style="width:56px;height:56px;border-radius:18px;background:var(--brand-l);display:grid;place-items:center;color:var(--brand)">${ic('user')}</div>
       <div><div style="font-weight:800;font-size:17px">${esc(nm(c, 'name'))}</div>
       <div class="tiny muted num">${esc(c.phone)}</div><div class="tiny muted">${t('account.member')}</div></div>
     </div>
@@ -1778,7 +1779,7 @@ VIEWS.driver = () => {
       <div class="kpi"><div class="l">${t('driver.jobs')}</div><div class="v">${jobs.length}</div><div class="d ${jobs.length ? '' : 'warn'}">${online ? t('driver.online') : t('driver.offline')}</div></div>
     </div>
     <div class="card mt row-between">
-      <div class="row" style="gap:10px"><span class="icon-btn" style="background:${online ? 'var(--shot-l)' : '#F1EEE7'};border:0;color:${online ? '#3F5710' : 'var(--muted)'}">${ic('bike')}</span>
+      <div class="row" style="gap:10px"><span class="icon-btn" style="background:${online ? 'var(--brand-l)' : '#F1F1F3'};border:0;color:${online ? 'var(--brand)' : 'var(--muted)'}">${ic('bike')}</span>
         <div><div style="font-weight:800">${esc(me.name)}</div><div class="tiny muted">${esc(nm(me, 'vehicle'))} · ${online ? t('driver.online') : t('driver.offline')}</div></div></div>
       <button class="btn ${online ? 'ghost' : ''} sm" data-act="toggle-online">${online ? t('driver.goOffline') : t('driver.goOnline')}</button>
     </div>
